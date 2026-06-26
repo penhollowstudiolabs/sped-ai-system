@@ -1,0 +1,234 @@
+"""Interactive, plain-language wrapper around the de-identification pipeline.
+
+Run this instead of calling run.py directly. It asks plain questions
+(which student, which PDF, what kind of document) and handles all the
+file moving, registry updates, and case-terms setup for you.
+
+Nothing typed here is sent anywhere - it all stays on this computer.
+"""
+
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+from pipeline.clean import remove_repeated_and_boilerplate
+from pipeline.deidentify import deidentify_text, load_case_terms, load_generic_rules
+from pipeline.extract import extract_pdf
+from pipeline.markdown_writer import lines_to_markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+INTAKE_DIR = ROOT / "03_intake"
+CASES_DIR = ROOT / "06_cases"
+OUTPUT_DIR = ROOT / "05_safe_output"
+ASSETS_DIR = ROOT / "02_assets"
+REGISTRY_PATH = CASES_DIR / "case_registry.yaml"
+GENERIC_RULES_PATH = ASSETS_DIR / "deidentification_rules.yaml"
+CASE_TERMS_TEMPLATE = ASSETS_DIR / "case_terms.example.yaml"
+
+DOC_TYPES = ["MDA", "IEP", "progress_report", "other"]
+
+
+def load_registry() -> dict:
+    if not REGISTRY_PATH.exists():
+        return {"students": {}}
+    with open(REGISTRY_PATH, "r", encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {"students": {}}
+    data.setdefault("students", {})
+    return data
+
+
+def save_registry(data: dict) -> None:
+    with open(REGISTRY_PATH, "w", encoding="utf-8") as f:
+        yaml.dump(data, f, sort_keys=False)
+
+
+def next_key(registry: dict) -> str:
+    existing_numbers = []
+    for key in registry["students"]:
+        try:
+            existing_numbers.append(int(key.split("_")[1]))
+        except (IndexError, ValueError):
+            continue
+    next_number = max(existing_numbers, default=0) + 1
+    return f"STUDENT_{next_number:04d}"
+
+
+def prompt(label: str, default: str = "") -> str:
+    suffix = f" [{default}]" if default else ""
+    value = input(f"{label}{suffix}: ").strip()
+    return value or default
+
+
+def choose_student(registry: dict) -> str:
+    students = registry["students"]
+    if students:
+        print("\nExisting students on file:")
+        for key, info in students.items():
+            print(f"  {key} - {info.get('student_name', '(no name on file)')}")
+        print("  NEW - add a new student")
+        choice = prompt("\nEnter a key from the list above, or type NEW")
+    else:
+        print("\nNo students on file yet.")
+        choice = "NEW"
+
+    if choice.upper() == "NEW":
+        return add_new_student(registry)
+
+    if choice not in students:
+        print(f"'{choice}' not found. Let's add it as a new student.")
+        return add_new_student(registry)
+
+    return choice
+
+
+def add_new_student(registry: dict) -> str:
+    key = next_key(registry)
+    print(f"\nNew student will be assigned key: {key}")
+    print("Enter the student's real information (stays only on this computer, in 06_cases/case_registry.yaml):")
+
+    student_name = prompt("Student full name")
+    dob = prompt("Date of birth (e.g. 01/20/2009)")
+    school = prompt("School name")
+    district = prompt("District name")
+    parent = prompt("Parent/guardian full name (leave blank if none yet)")
+    evaluator = prompt("Evaluator/case manager name on the document (leave blank if none yet)")
+
+    registry["students"][key] = {
+        "student_name": student_name,
+        "date_of_birth": dob,
+        "school": school,
+        "district": district,
+        "parent_guardian": parent,
+        "evaluator": evaluator,
+        "notes": "",
+    }
+    save_registry(registry)
+
+    case_dir = CASES_DIR / key
+    case_dir.mkdir(parents=True, exist_ok=True)
+    case_terms_path = case_dir / "case_terms.yaml"
+
+    terms = []
+    if student_name:
+        terms.append({"match": student_name, "replacement": f"[{key}]"})
+        first_name = student_name.split()[0]
+        if first_name != student_name:
+            terms.append({"match": first_name, "replacement": f"[{key}]"})
+    if parent:
+        terms.append({"match": parent, "replacement": "[PARENT_NAME]"})
+        last_name = parent.split()[-1]
+        for title in ("Ms.", "Mrs.", "Mr."):
+            terms.append({"match": f"{title} {last_name}", "replacement": "[PARENT_NAME]"})
+    if school:
+        terms.append({"match": school, "replacement": "[SCHOOL_NAME]"})
+    if district:
+        terms.append({"match": district, "replacement": "[DISTRICT_NAME]"})
+    if evaluator:
+        terms.append({"match": evaluator, "replacement": "[EVALUATOR_NAME]"})
+
+    with open(case_terms_path, "w", encoding="utf-8") as f:
+        yaml.dump({"terms": terms}, f, sort_keys=False)
+
+    print(f"\nCreated {case_terms_path}")
+    print("IMPORTANT: open that file and add any other names that appear in this")
+    print("student's documents (nicknames, other relatives, additional staff) before")
+    print("processing - the more complete this list, the safer the output.")
+    input("\nPress Enter once you've reviewed/edited the case terms file (or to skip for now)...")
+
+    return key
+
+
+def choose_pdf() -> Path:
+    while True:
+        raw_path = prompt("\nFull path to the PDF (you can paste it, including quotes)")
+        cleaned = raw_path.strip('"')
+        pdf_path = Path(cleaned)
+        if pdf_path.exists() and pdf_path.suffix.lower() == ".pdf":
+            return pdf_path
+        print(f"Could not find a PDF at: {cleaned}\nTry again.")
+
+
+def choose_doc_type() -> str:
+    print("\nWhat type of document is this?")
+    for i, doc_type in enumerate(DOC_TYPES, start=1):
+        print(f"  {i}. {doc_type}")
+    while True:
+        choice = prompt("Enter a number")
+        if choice.isdigit() and 1 <= int(choice) <= len(DOC_TYPES):
+            doc_type = DOC_TYPES[int(choice) - 1]
+            if doc_type == "other":
+                doc_type = prompt("Enter a short name for this document type (e.g. assessment_plan)")
+            return doc_type
+        print("Please enter a valid number.")
+
+
+def choose_date() -> str:
+    while True:
+        date_str = prompt("Date on this document (YYYY-MM-DD)")
+        try:
+            datetime.strptime(date_str, "%Y-%m-%d")
+            return date_str
+        except ValueError:
+            print("Please enter the date as YYYY-MM-DD, e.g. 2026-04-21.")
+
+
+def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> int:
+    extracted = extract_pdf(str(pdf_path))
+    cleaned_lines = remove_repeated_and_boilerplate(extracted)
+
+    generic_rules = load_generic_rules(str(GENERIC_RULES_PATH))
+    case_terms = load_case_terms(str(case_terms_path))
+
+    for line in cleaned_lines:
+        line.text = deidentify_text(line.text, generic_rules, case_terms)
+
+    markdown = lines_to_markdown(cleaned_lines)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(markdown, encoding="utf-8")
+
+    return extracted.page_count
+
+
+def main() -> None:
+    print("=" * 60)
+    print("SPED Document De-identification Wizard")
+    print("=" * 60)
+
+    registry = load_registry()
+    key = choose_student(registry)
+
+    pdf_path = choose_pdf()
+    doc_type = choose_doc_type()
+    date_str = choose_date()
+
+    intake_target_dir = INTAKE_DIR / key
+    intake_target_dir.mkdir(parents=True, exist_ok=True)
+    intake_target_path = intake_target_dir / pdf_path.name
+    if pdf_path.resolve() != intake_target_path.resolve():
+        shutil.move(str(pdf_path), str(intake_target_path))
+        print(f"\nMoved PDF to: {intake_target_path}")
+
+    case_terms_path = CASES_DIR / key / "case_terms.yaml"
+    if not case_terms_path.exists():
+        print(f"\nNo case_terms.yaml found for {key}. Copying the blank template -")
+        print("please fill it in before trusting the output.")
+        case_terms_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(CASE_TERMS_TEMPLATE, case_terms_path)
+        input(f"Edit {case_terms_path}, then press Enter to continue...")
+
+    output_path = OUTPUT_DIR / key / f"{doc_type}_{date_str}.md"
+
+    print("\nProcessing...")
+    page_count = run_pipeline(intake_target_path, case_terms_path, output_path)
+
+    print(f"\nDone. Pages processed: {page_count}")
+    print(f"Output written to: {output_path}")
+    print("\nIMPORTANT: open that file yourself and skim it before uploading it")
+    print("anywhere. The redaction list only catches what you've told it about.")
+
+
+if __name__ == "__main__":
+    main()
