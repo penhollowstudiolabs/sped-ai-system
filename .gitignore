@@ -38,3 +38,11 @@ $RECYCLE.BIN/
 *.log
 13_logs/*
 !13_logs/.gitkeep
+
+# Student PII - never commit
+03_intake/*
+!03_intake/.gitkeep
+06_cases/case_registry.yaml
+06_cases/*/case_terms.yaml
+05_safe_output/*
+!05_safe_output/.gitkeep

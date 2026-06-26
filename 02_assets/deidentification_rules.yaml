@@ -1,0 +1,35 @@
+# Generic, reusable PII redaction rules applied to every document.
+# Each rule has a name, a regex pattern, and a replacement placeholder.
+# These catch PII forms that follow a predictable pattern (dates, IDs,
+# contact info). Names, schools, and other free-text identifiers are
+# NOT reliably catchable by regex and must be supplied per-case via a
+# "case terms" file (see case_terms.example.yaml).
+
+generic_rules:
+  - name: ssn
+    pattern: '\b\d{3}-\d{2}-\d{4}\b'
+    replacement: "[SSN]"
+
+  - name: phone_number
+    pattern: '\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b'
+    replacement: "[PHONE]"
+
+  - name: email_address
+    pattern: '\b[\w.+-]+@[\w-]+\.[\w.-]+\b'
+    replacement: "[EMAIL]"
+
+  - name: date_of_birth_label
+    pattern: '\b(Date of Birth|DOB)\s*:?\s*\d{1,2}/\d{1,2}/\d{2,4}\b'
+    replacement: "Date of Birth: [DOB]"
+
+  - name: generic_date_mmddyyyy
+    pattern: '\b\d{1,2}/\d{1,2}/\d{2,4}\b'
+    replacement: "[DATE]"
+
+  - name: student_id_label
+    pattern: '\b(Student ID|SSID|Case Number)\s*:?\s*[\w-]+\b'
+    replacement: "[STUDENT_ID]"
+
+  - name: street_address
+    pattern: '\b\d{1,6}\s+([A-Za-z0-9]+\s){1,4}(St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Drive|Ln|Lane|Ct|Court|Way)\.?\b'
+    replacement: "[ADDRESS]"

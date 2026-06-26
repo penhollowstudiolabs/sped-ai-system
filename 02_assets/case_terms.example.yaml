@@ -1,0 +1,23 @@
+# Per-case explicit terms to redact. Copy this file per student/case
+# (e.g. into 06_cases/<case_name>/case_terms.yaml) and fill in exact
+# strings as they appear in the source document, including common
+# variants (full name, first name only, nicknames, initials).
+#
+# Each entry maps an exact string match to a placeholder. Matching is
+# case-insensitive and whole-word where possible. List the longest /
+# most specific variants first so they are replaced before shorter
+# substrings.
+
+terms:
+  - match: "Student Full Name Here"
+    replacement: "[STUDENT_NAME]"
+  - match: "Student First Name"
+    replacement: "[STUDENT_NAME]"
+  - match: "Parent or Guardian Full Name"
+    replacement: "[PARENT_NAME]"
+  - match: "School Name Here"
+    replacement: "[SCHOOL_NAME]"
+  - match: "District Name Here"
+    replacement: "[DISTRICT_NAME]"
+  - match: "Examiner or Evaluator Full Name"
+    replacement: "[EVALUATOR_NAME]"
