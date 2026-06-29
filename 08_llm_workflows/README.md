@@ -1,0 +1,36 @@
+# LLM Workflows
+
+This folder contains reusable LLM workflows, not just prompts.
+
+A **workflow** is a repeatable procedure for completing a specific SPED
+case-management task with an LLM (e.g. drafting present levels,
+summarizing progress, prepping for a meeting). A prompt is just one
+piece of a workflow - the workflow also defines what inputs you need
+before you start, what steps to follow, and how to judge whether the
+output is good enough to use.
+
+## What each workflow file should include
+
+Each workflow file should be its own Markdown document containing:
+
+- **Purpose** - what this workflow accomplishes and when to use it.
+- **Required Inputs** - what documents, data, or context need to be
+  ready before starting (e.g. which de-identified Markdown files,
+  which student project).
+- **Workflow Steps** - the repeatable sequence of actions to follow.
+- **LLM Prompt** - the actual prompt text to use with the LLM.
+- **Expected Output** - what a correct/complete result looks like.
+- **Quality Check** - how to verify the output before relying on it
+  or sharing it.
+- **Next Workflow, if applicable** - which workflow file to move to
+  next, if this one is part of a larger sequence.
+
+## File naming
+
+Workflow files are numbered in normal order of use, e.g.:
+
+- `001 - Initialize Student Project.md`
+- `002 - Add New Documents.md`
+- `003 - Draft Present Levels.md`
+
+No workflow files have been created yet.
