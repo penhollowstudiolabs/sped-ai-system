@@ -16,6 +16,7 @@ from pipeline.clean import remove_repeated_and_boilerplate
 from pipeline.deidentify import deidentify_text, load_case_terms, load_generic_rules
 from pipeline.extract import extract_pdf
 from pipeline.markdown_writer import lines_to_markdown
+from pipeline.validate import scan_for_remaining_aliases
 
 GENERIC_RULES_PATH = Path(__file__).resolve().parent.parent / "02_assets" / "deidentification_rules.yaml"
 
@@ -37,6 +38,14 @@ def run(input_pdf: str, case_terms_path: str, output_markdown: str) -> None:
     output_path.write_text(markdown, encoding="utf-8")
 
     print(f"Done. Pages processed: {extracted.page_count}. Output written to: {output_path}")
+
+    warnings = scan_for_remaining_aliases(markdown, case_terms)
+    if warnings:
+        print(f"\nWARNING: {len(warnings)} possible un-redacted student/parent alias(es) found:")
+        for w in warnings:
+            print(f"  line {w.line_number}: '{w.term}'")
+    else:
+        print("Validation scan: no remaining student/parent aliases found.")
 
 
 def main() -> None:

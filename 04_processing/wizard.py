@@ -17,6 +17,7 @@ from pipeline.clean import remove_repeated_and_boilerplate
 from pipeline.deidentify import deidentify_text, load_case_terms, load_generic_rules
 from pipeline.extract import extract_pdf
 from pipeline.markdown_writer import lines_to_markdown
+from pipeline.validate import scan_for_remaining_aliases
 
 ROOT = Path(__file__).resolve().parent.parent
 INTAKE_DIR = ROOT / "03_intake"
@@ -28,6 +29,11 @@ GENERIC_RULES_PATH = ASSETS_DIR / "deidentification_rules.yaml"
 CASE_TERMS_TEMPLATE = ASSETS_DIR / "case_terms.example.yaml"
 
 DOC_TYPES = ["MDA", "IEP", "progress_report", "other"]
+DOC_TYPE_FILENAME_TAGS = {
+    "MDA": "MDA",
+    "IEP": "IEP",
+    "progress_report": "PROGRESS",
+}
 
 
 def load_registry() -> dict:
@@ -112,29 +118,45 @@ def add_new_student(registry: dict) -> str:
 
     terms = []
     if student_name:
+        name_parts = student_name.split()
+        first_name = name_parts[0]
+        last_name = name_parts[-1] if len(name_parts) > 1 else ""
+
         terms.append({"match": student_name, "replacement": f"[{key}]"})
-        first_name = student_name.split()[0]
         if first_name != student_name:
             terms.append({"match": first_name, "replacement": f"[{key}]"})
+        if last_name and last_name != first_name:
+            terms.append({"match": last_name, "replacement": f"[{key}]"})
+            terms.append({"match": f"{last_name}, {first_name}", "replacement": f"[{key}]"})
+
     if parent:
+        parent_parts = parent.split()
+        parent_first = parent_parts[0]
+        parent_last = parent_parts[-1] if len(parent_parts) > 1 else ""
+
         terms.append({"match": parent, "replacement": "[PARENT_NAME]"})
-        last_name = parent.split()[-1]
-        for title in ("Ms.", "Mrs.", "Mr."):
-            terms.append({"match": f"{title} {last_name}", "replacement": "[PARENT_NAME]"})
-    if school:
-        terms.append({"match": school, "replacement": "[SCHOOL_NAME]"})
-    if district:
-        terms.append({"match": district, "replacement": "[DISTRICT_NAME]"})
-    if evaluator:
-        terms.append({"match": evaluator, "replacement": "[EVALUATOR_NAME]"})
+        if parent_last:
+            terms.append({"match": parent_last, "replacement": "[PARENT_NAME]"})
+            terms.append({"match": f"{parent_last}, {parent_first}", "replacement": "[PARENT_NAME]"})
+            for title in ("Ms.", "Mrs.", "Mr."):
+                terms.append({"match": f"{title} {parent_last}", "replacement": "[PARENT_NAME]"})
+
+    # School staff/professional names (e.g. evaluator) are kept visible by
+    # default - they are not added to the redaction list here. They are
+    # still recorded in the registry for reference. If a staff member is
+    # also this student's parent/guardian, add them manually as a parent
+    # alias instead.
 
     with open(case_terms_path, "w", encoding="utf-8") as f:
         yaml.dump({"terms": terms}, f, sort_keys=False)
 
     print(f"\nCreated {case_terms_path}")
-    print("IMPORTANT: open that file and add any other names that appear in this")
-    print("student's documents (nicknames, other relatives, additional staff) before")
-    print("processing - the more complete this list, the safer the output.")
+    print("This redacts the student and parent/guardian only - school staff names")
+    print("(like the evaluator) are left visible by default.")
+    print("IMPORTANT: open that file and add any other student/parent name variants")
+    print("that appear in this student's documents (nicknames, alternate surnames,")
+    print("OCR header formats) before processing - the more complete this list,")
+    print("the safer the output.")
     input("\nPress Enter once you've reviewed/edited the case terms file (or to skip for now)...")
 
     return key
@@ -174,7 +196,7 @@ def choose_date() -> str:
             print("Please enter the date as YYYY-MM-DD, e.g. 2026-04-21.")
 
 
-def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> int:
+def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> tuple[int, list]:
     extracted = extract_pdf(str(pdf_path))
     cleaned_lines = remove_repeated_and_boilerplate(extracted)
 
@@ -189,7 +211,9 @@ def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> in
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(markdown, encoding="utf-8")
 
-    return extracted.page_count
+    warnings = scan_for_remaining_aliases(markdown, case_terms)
+
+    return extracted.page_count, warnings
 
 
 def main() -> None:
@@ -219,13 +243,23 @@ def main() -> None:
         shutil.copy(CASE_TERMS_TEMPLATE, case_terms_path)
         input(f"Edit {case_terms_path}, then press Enter to continue...")
 
-    output_path = OUTPUT_DIR / key / f"{doc_type}_{date_str}.md"
+    student_number = key.split("_")[1]
+    filename_tag = DOC_TYPE_FILENAME_TAGS.get(doc_type, doc_type.upper())
+    output_path = OUTPUT_DIR / key / f"{student_number}_{date_str}_{filename_tag}.md"
 
     print("\nProcessing...")
-    page_count = run_pipeline(intake_target_path, case_terms_path, output_path)
+    page_count, warnings = run_pipeline(intake_target_path, case_terms_path, output_path)
 
     print(f"\nDone. Pages processed: {page_count}")
     print(f"Output written to: {output_path}")
+
+    if warnings:
+        print(f"\nWARNING: {len(warnings)} possible un-redacted student/parent alias(es) found:")
+        for w in warnings:
+            print(f"  line {w.line_number}: '{w.term}'")
+    else:
+        print("Validation scan: no remaining student/parent aliases found.")
+
     print("\nIMPORTANT: open that file yourself and skim it before uploading it")
     print("anywhere. The redaction list only catches what you've told it about.")
 

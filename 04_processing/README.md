@@ -6,6 +6,11 @@ de-identified Markdown file that is safe to paste into an LLM
 original PDF and the names/identifiers it contains never leave this
 computer.
 
+**What gets redacted:** only the student and their parent(s)/guardian(s).
+School staff and other professionals (teachers, evaluators, related-service
+providers) are left visible by default, unless that same person is also
+listed as a parent/guardian for this student.
+
 ## Easiest way: double-click the wizard
 
 1. Download/save the student's PDF somewhere you can find it (e.g.
@@ -22,10 +27,14 @@ computer.
 4. It will move the PDF into the right folder, ask you to confirm the
    redaction list is set up for that student, and then produce the
    cleaned `.md` file - it tells you exactly where the file landed.
-5. **Open that file yourself and skim it** before uploading it
-   anywhere. The redaction list only catches what it's been told
+5. After processing, it runs a validation scan and tells you if any
+   student/parent name appears to have been missed - if you see a
+   warning, add that exact wording to the student's `case_terms.yaml`
+   and reprocess.
+6. **Open that file yourself and skim it** before uploading it
+   anywhere. The validation scan only checks for what it's been told
    about - you are the last check.
-6. Upload only the `.md` file to your LLM. Never the original PDF.
+7. Upload only the `.md` file to your LLM. Never the original PDF.
 
 For a new student, the wizard creates their `case_terms.yaml`
 automatically from what you type in (name, parent, school, etc.) but
@@ -47,8 +56,9 @@ Example:
 .venv\Scripts\python.exe run.py "C:\SPED_AI_SYSTEM\03_intake\STUDENT_0001\EM_IEP.pdf" "C:\SPED_AI_SYSTEM\06_cases\STUDENT_0001\case_terms.yaml" "C:\SPED_AI_SYSTEM\05_safe_output\STUDENT_0001\IEP_2026-04-21.md"
 ```
 
-Output filenames follow the convention `<DOC_TYPE>_<YYYY-MM-DD>.md`
-(date = the document's own report or meeting date).
+Output filenames follow the convention `<student number>_<YYYY-MM-DD>_<DOCTYPE>.md`
+(date = the document's own report or meeting date), e.g.
+`0001_2025-05-22_MDA.md`, `0002_2026-03-01_PROGRESS.md`.
 
 ## Files involved, in plain terms
 

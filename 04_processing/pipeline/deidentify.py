@@ -46,11 +46,20 @@ def load_case_terms(case_terms_path: str) -> list[CaseTerm]:
     return terms
 
 
+def _term_pattern(match_text: str) -> re.Pattern:
+    # Tolerate variable whitespace between words (common in OCR output)
+    # by joining escaped words with \s+ instead of matching a literal
+    # single space.
+    words = match_text.split(" ")
+    escaped = r"\s+".join(re.escape(w) for w in words)
+    return re.compile(r"\b" + escaped + r"\b", re.IGNORECASE)
+
+
 def deidentify_text(text: str, generic_rules: list[GenericRule], case_terms: list[CaseTerm]) -> str:
     result = text
 
     for term in case_terms:
-        pattern = re.compile(r"\b" + re.escape(term.match) + r"\b", re.IGNORECASE)
+        pattern = _term_pattern(term.match)
         result = pattern.sub(term.replacement, result)
 
     for rule in generic_rules:
