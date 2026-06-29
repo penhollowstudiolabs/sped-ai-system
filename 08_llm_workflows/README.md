@@ -33,4 +33,8 @@ Workflow files are numbered in normal order of use, e.g.:
 - `002 - Add New Documents.md`
 - `003 - Draft Present Levels.md`
 
-No workflow files have been created yet.
+## Available Workflows
+
+| # | Workflow | Status |
+|---|---|---|
+| 001 | [Initialize Student Project](001%20-%20Initialize%20Student%20Project.md) | Production |
