@@ -38,6 +38,7 @@ $RECYCLE.BIN/
 *.log
 13_logs/*
 !13_logs/.gitkeep
+!13_logs/PIPELINE_IMPROVEMENT_LOG.md
 
 # Student PII - never commit
 03_intake/*
