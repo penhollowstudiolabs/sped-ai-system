@@ -4,22 +4,31 @@
 # contact info). Names, schools, and other free-text identifiers are
 # NOT reliably catchable by regex and must be supplied per-case via a
 # "case terms" file (see case_terms.example.yaml).
+#
+# Rules are applied in the order listed below. More specific/anchored
+# patterns (e.g. a full address with city/state/zip) are listed before
+# narrower fallback patterns (e.g. a bare street address with no zip),
+# so the specific case is consumed first and the fallback only catches
+# what's left over.
 
 generic_rules:
   - name: ssn
     pattern: '\b\d{3}-\d{2}-\d{4}\b'
     replacement: "[SSN]"
 
-  - name: phone_number
-    pattern: '\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b'
-    replacement: "[PHONE]"
-
   - name: email_address
     pattern: '\b[\w.+-]+@[\w-]+\.[\w.-]+\b'
     replacement: "[EMAIL]"
 
+  - name: phone_number
+    # Separators between groups are optional, so this also catches
+    # phone numbers with no punctuation at all (e.g. "9495551234"),
+    # not just dash/dot/space-separated formats.
+    pattern: '\b(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}(\s*(ext\.?|x)\s*\d{1,5})?\b'
+    replacement: "[PHONE]"
+
   - name: date_of_birth_label
-    pattern: '\b(Date of Birth|DOB)\s*:?\s*\d{1,2}/\d{1,2}/\d{2,4}\b'
+    pattern: '\b(Date of Birth|DOB)\s*[:\-]?\s*\d{1,2}/\d{1,2}/\d{2,4}\b'
     replacement: "Date of Birth: [DOB]"
 
   - name: generic_date_mmddyyyy
@@ -27,9 +36,43 @@ generic_rules:
     replacement: "[DATE]"
 
   - name: student_id_label
-    pattern: '\b(Student ID|SSID|Case Number)\s*:?\s*[\w-]+\b'
+    pattern: '\b(Student ID|SSID|State Student ID|Local ID|District ID|Case Number)\s*:?\s*[\w-]+\b'
     replacement: "[STUDENT_ID]"
 
-  - name: street_address
-    pattern: '\b\d{1,6}\s+([A-Za-z0-9]+\s){1,4}(St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Drive|Ln|Lane|Ct|Court|Way)\.?\b'
+  - name: po_box_address
+    pattern: '\bP\.?\s*O\.?\s*Box\s+\d+\b'
     replacement: "[ADDRESS]"
+
+  - name: full_street_address_with_city_state_zip
+    # Leading house number, 0-5 filler words (covers street name, an
+    # abbreviated suffix glued to the street name without a space,
+    # apartment/unit markers, etc.), then a city name followed by a
+    # ", STATE ZIP" tail. The trailing comma + 2-letter state + 5-digit
+    # zip is a strong, specific anchor, so this stays low-risk for
+    # false positives even though the middle portion is permissive.
+    pattern: '\b\d{1,6}\s+(?:[A-Za-z0-9.#-]+\s+){0,6}[A-Za-z][A-Za-z\s.]{1,25},\s*[A-Z]{2}\s*\d{5}(-\d{4})?\b'
+    replacement: "[ADDRESS]"
+
+  - name: city_state_zip_only
+    # Fallback for a city/state/zip that appears without a clearly
+    # attached leading street number (e.g. on its own line).
+    pattern: '\b[A-Za-z][A-Za-z\s.]{1,25},\s*[A-Z]{2}\s*\d{5}(-\d{4})?\b'
+    replacement: "[ADDRESS]"
+
+  - name: street_address_no_zip
+    # Fallback for a bare street address mentioned without a
+    # following city/state/zip (e.g. "moved to 123 Main St last year").
+    pattern: '\b\d{1,6}\s+([A-Za-z0-9]+\.?\s+){1,4}(St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Drive|Ln|Lane|Ct|Court|Way|Cir|Circle|Pl|Place|Ter|Terrace|Pkwy|Parkway|Hwy|Highway|Loop|Trl|Trail)\.?\b'
+    replacement: "[ADDRESS]"
+
+  - name: bare_id_number
+    # Last-resort fallback for unlabeled numeric IDs (SSID, district
+    # ID, etc.) that appear as a bare 6-10 digit number with no
+    # surrounding label text - e.g. a table value with the label in a
+    # different cell/line. Runs after every address/phone rule so
+    # house numbers and other already-claimed digits are not
+    # double-matched. This is intentionally broad (favors catching a
+    # real ID over missing one); if it ever over-redacts a legitimate
+    # number, narrow it further.
+    pattern: '\b\d{6,10}\b'
+    replacement: "[ID_NUMBER]"

@@ -17,7 +17,7 @@ from pipeline.clean import remove_repeated_and_boilerplate
 from pipeline.deidentify import deidentify_text, load_case_terms, load_generic_rules
 from pipeline.extract import extract_pdf
 from pipeline.markdown_writer import lines_to_markdown
-from pipeline.validate import scan_for_remaining_aliases
+from pipeline.validate import scan_for_remaining_aliases, scan_for_remaining_patterns
 
 ROOT = Path(__file__).resolve().parent.parent
 INTAKE_DIR = ROOT / "03_intake"
@@ -196,7 +196,7 @@ def choose_date() -> str:
             print("Please enter the date as YYYY-MM-DD, e.g. 2026-04-21.")
 
 
-def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> tuple[int, list]:
+def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> tuple[int, list, list]:
     extracted = extract_pdf(str(pdf_path))
     cleaned_lines = remove_repeated_and_boilerplate(extracted)
 
@@ -211,9 +211,10 @@ def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> tu
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(markdown, encoding="utf-8")
 
-    warnings = scan_for_remaining_aliases(markdown, case_terms)
+    alias_warnings = scan_for_remaining_aliases(markdown, case_terms)
+    pattern_warnings = scan_for_remaining_patterns(markdown)
 
-    return extracted.page_count, warnings
+    return extracted.page_count, alias_warnings, pattern_warnings
 
 
 def main() -> None:
@@ -248,17 +249,24 @@ def main() -> None:
     output_path = OUTPUT_DIR / key / f"{student_number}_{date_str}_{filename_tag}.md"
 
     print("\nProcessing...")
-    page_count, warnings = run_pipeline(intake_target_path, case_terms_path, output_path)
+    page_count, alias_warnings, pattern_warnings = run_pipeline(intake_target_path, case_terms_path, output_path)
 
     print(f"\nDone. Pages processed: {page_count}")
     print(f"Output written to: {output_path}")
 
-    if warnings:
-        print(f"\nWARNING: {len(warnings)} possible un-redacted student/parent alias(es) found:")
-        for w in warnings:
+    if alias_warnings:
+        print(f"\nWARNING: {len(alias_warnings)} possible un-redacted student/parent alias(es) found:")
+        for w in alias_warnings:
             print(f"  line {w.line_number}: '{w.term}'")
     else:
         print("Validation scan: no remaining student/parent aliases found.")
+
+    if pattern_warnings:
+        print(f"\nWARNING: {len(pattern_warnings)} possible un-redacted identifier(s) found:")
+        for w in pattern_warnings:
+            print(f"  line {w.line_number} ({w.category}): '{w.matched_text}'")
+    else:
+        print("Validation scan: no remaining phone/email/address/DOB/ID-like patterns found.")
 
     print("\nIMPORTANT: open that file yourself and skim it before uploading it")
     print("anywhere. The redaction list only catches what you've told it about.")

@@ -16,7 +16,7 @@ from pipeline.clean import remove_repeated_and_boilerplate
 from pipeline.deidentify import deidentify_text, load_case_terms, load_generic_rules
 from pipeline.extract import extract_pdf
 from pipeline.markdown_writer import lines_to_markdown
-from pipeline.validate import scan_for_remaining_aliases
+from pipeline.validate import scan_for_remaining_aliases, scan_for_remaining_patterns
 
 GENERIC_RULES_PATH = Path(__file__).resolve().parent.parent / "02_assets" / "deidentification_rules.yaml"
 
@@ -39,13 +39,22 @@ def run(input_pdf: str, case_terms_path: str, output_markdown: str) -> None:
 
     print(f"Done. Pages processed: {extracted.page_count}. Output written to: {output_path}")
 
-    warnings = scan_for_remaining_aliases(markdown, case_terms)
-    if warnings:
-        print(f"\nWARNING: {len(warnings)} possible un-redacted student/parent alias(es) found:")
-        for w in warnings:
+    alias_warnings = scan_for_remaining_aliases(markdown, case_terms)
+    pattern_warnings = scan_for_remaining_patterns(markdown)
+
+    if alias_warnings:
+        print(f"\nWARNING: {len(alias_warnings)} possible un-redacted student/parent alias(es) found:")
+        for w in alias_warnings:
             print(f"  line {w.line_number}: '{w.term}'")
     else:
         print("Validation scan: no remaining student/parent aliases found.")
+
+    if pattern_warnings:
+        print(f"\nWARNING: {len(pattern_warnings)} possible un-redacted identifier(s) found:")
+        for w in pattern_warnings:
+            print(f"  line {w.line_number} ({w.category}): '{w.matched_text}'")
+    else:
+        print("Validation scan: no remaining phone/email/address/DOB/ID-like patterns found.")
 
 
 def main() -> None:
