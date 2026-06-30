@@ -89,6 +89,65 @@ def choose_student(registry: dict) -> str:
     return choice
 
 
+def generate_student_aliases(student_name: str, key: str) -> list[dict]:
+    if not student_name:
+        return []
+
+    name_parts = student_name.split()
+    first_name = name_parts[0]
+    last_name = name_parts[-1] if len(name_parts) > 1 else ""
+
+    terms = [{"match": student_name, "replacement": f"[{key}]"}]
+    if first_name != student_name:
+        terms.append({"match": first_name, "replacement": f"[{key}]"})
+    if last_name and last_name != first_name:
+        terms.append({"match": last_name, "replacement": f"[{key}]"})
+        terms.append({"match": f"{last_name}, {first_name}", "replacement": f"[{key}]"})
+
+    return terms
+
+
+def generate_parent_aliases(parent_name: str) -> list[dict]:
+    if not parent_name:
+        return []
+
+    parent_parts = parent_name.split()
+    parent_first = parent_parts[0]
+    parent_last = parent_parts[-1] if len(parent_parts) > 1 else ""
+
+    terms = [{"match": parent_name, "replacement": "[PARENT_NAME]"}]
+    if parent_last:
+        if parent_first != parent_last:
+            terms.append({"match": parent_first, "replacement": "[PARENT_NAME]"})
+        terms.append({"match": parent_last, "replacement": "[PARENT_NAME]"})
+        terms.append({"match": f"{parent_last}, {parent_first}", "replacement": "[PARENT_NAME]"})
+        for title in ("Ms.", "Mrs.", "Mr."):
+            terms.append({"match": f"{title} {parent_last}", "replacement": "[PARENT_NAME]"})
+
+    return terms
+
+
+def collect_parents() -> list[str]:
+    parents: list[str] = []
+    count = 1
+    while True:
+        label = f"Parent/Guardian #{count} full name"
+        if count == 1:
+            label += " (leave blank if none)"
+        name = prompt(label)
+        if not name:
+            break
+
+        parents.append(name)
+        count += 1
+
+        again = prompt("Add another parent/guardian? (Y/N)", "N")
+        if again.strip().upper() != "Y":
+            break
+
+    return parents
+
+
 def add_new_student(registry: dict) -> str:
     key = next_key(registry)
     print(f"\nNew student will be assigned key: {key}")
@@ -98,7 +157,7 @@ def add_new_student(registry: dict) -> str:
     dob = prompt("Date of birth (e.g. 01/20/2009)")
     school = prompt("School name")
     district = prompt("District name")
-    parent = prompt("Parent/guardian full name (leave blank if none yet)")
+    parents = collect_parents()
     evaluator = prompt("Evaluator/case manager name on the document (leave blank if none yet)")
 
     registry["students"][key] = {
@@ -106,7 +165,7 @@ def add_new_student(registry: dict) -> str:
         "date_of_birth": dob,
         "school": school,
         "district": district,
-        "parent_guardian": parent,
+        "parent_guardian": parents,
         "evaluator": evaluator,
         "notes": "",
     }
@@ -116,30 +175,9 @@ def add_new_student(registry: dict) -> str:
     case_dir.mkdir(parents=True, exist_ok=True)
     case_terms_path = case_dir / "case_terms.yaml"
 
-    terms = []
-    if student_name:
-        name_parts = student_name.split()
-        first_name = name_parts[0]
-        last_name = name_parts[-1] if len(name_parts) > 1 else ""
-
-        terms.append({"match": student_name, "replacement": f"[{key}]"})
-        if first_name != student_name:
-            terms.append({"match": first_name, "replacement": f"[{key}]"})
-        if last_name and last_name != first_name:
-            terms.append({"match": last_name, "replacement": f"[{key}]"})
-            terms.append({"match": f"{last_name}, {first_name}", "replacement": f"[{key}]"})
-
-    if parent:
-        parent_parts = parent.split()
-        parent_first = parent_parts[0]
-        parent_last = parent_parts[-1] if len(parent_parts) > 1 else ""
-
-        terms.append({"match": parent, "replacement": "[PARENT_NAME]"})
-        if parent_last:
-            terms.append({"match": parent_last, "replacement": "[PARENT_NAME]"})
-            terms.append({"match": f"{parent_last}, {parent_first}", "replacement": "[PARENT_NAME]"})
-            for title in ("Ms.", "Mrs.", "Mr."):
-                terms.append({"match": f"{title} {parent_last}", "replacement": "[PARENT_NAME]"})
+    terms = generate_student_aliases(student_name, key)
+    for parent_name in parents:
+        terms.extend(generate_parent_aliases(parent_name))
 
     # School staff/professional names (e.g. evaluator) are kept visible by
     # default - they are not added to the redaction list here. They are
@@ -151,13 +189,14 @@ def add_new_student(registry: dict) -> str:
         yaml.dump({"terms": terms}, f, sort_keys=False)
 
     print(f"\nCreated {case_terms_path}")
-    print("This redacts the student and parent/guardian only - school staff names")
-    print("(like the evaluator) are left visible by default.")
-    print("IMPORTANT: open that file and add any other student/parent name variants")
-    print("that appear in this student's documents (nicknames, alternate surnames,")
-    print("OCR header formats) before processing - the more complete this list,")
-    print("the safer the output.")
-    input("\nPress Enter once you've reviewed/edited the case terms file (or to skip for now)...")
+    print(f"Generated {len(terms)} alias(es) covering the student and all parent/guardian(s) listed above")
+    print("(full name, first name, last name, \"Last, First\", and Ms./Mrs./Mr. + surname for parents).")
+    print("This should handle most cases automatically - school staff names (like the")
+    print("evaluator) are left visible by default.")
+    print(f"\nManual edits to {case_terms_path} are only needed for uncommon variants,")
+    print("such as nicknames, alternate surnames, or OCR header formats. You can edit")
+    print("it now, or skip and come back to it later if you notice something missed.")
+    input("\nPress Enter to continue...")
 
     return key
 
