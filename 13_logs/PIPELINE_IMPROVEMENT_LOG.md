@@ -177,6 +177,56 @@ Confirms the validation process can be trusted as a safety net while still requi
 
 ---
 
+## 2026-06-30
+
+### Issue 007 — OCR-concatenated names not covered by alias generation
+
+**Category:** Workflow Improvement  
+**Status:** Fixed
+
+**Discovery:**  
+Manually-entered case_terms.yaml files only covered spaced name variants (e.g. "Lorigene Salgado"). OCR text extraction sometimes drops the space between words (e.g. "LorigeneSalgado"), which the alias list did not account for.
+
+**Fix:**  
+Alias generation now automatically adds a no-space variant for every multi-word alias (student and parent/guardian), in addition to the existing full name, first name, last name, "Last, First", and title + surname variants. Applied uniformly via a single post-processing step (`add_ocr_concatenated_variants`) so it covers every alias generated, not just specific name fields.
+
+**Prevented Future Work:**  
+Removes the need to manually notice and add a concatenated-name variant after spotting one in a processed document.
+
+---
+
+### Issue 008 — Date entry was rigid (YYYY-MM-DD only)
+
+**Category:** Workflow Improvement  
+**Status:** Fixed
+
+**Discovery:**  
+The wizard's date prompt only accepted `YYYY-MM-DD`, rejecting the more common `MM-DD-YYYY` and `MM/DD/YYYY` formats typically seen on source documents, requiring manual mental conversion before typing.
+
+**Fix:**  
+The wizard now accepts `MM-DD-YYYY`, `MM/DD/YYYY`, or `YYYY-MM-DD` and normalizes internally to `YYYY-MM-DD`, which continues to be used everywhere else (filenames, etc.) exactly as before. Format detection is unambiguous (each format has a distinct digit-group pattern), with `datetime.strptime` validating that the date itself is real (e.g. rejects month 13).
+
+**Prevented Future Work:**  
+Avoids manual date-format conversion before every wizard run.
+
+---
+
+### Issue 009 — Wizard wording for existing students without a case_terms.yaml was overly mandatory
+
+**Category:** Workflow Improvement  
+**Status:** Fixed
+
+**Discovery:**  
+The fallback path for a student key that exists but has no `case_terms.yaml` yet (not created via the NEW student flow) copied a blank template and said only "please fill it in before trusting the output," without explaining why this specific case is different from a normally-generated alias list.
+
+**Fix:**  
+Clarified the message: explains that this particular file is a blank template (no aliases auto-generated, since this student wasn't created through the NEW student flow) and that names must be filled in before the document can be de-identified. This is distinct from the NEW student flow's wording, which already explains that auto-generated aliases should cover most cases and manual edits are only for unusual variants.
+
+**Prevented Future Work:**  
+Reduces confusion about why one fallback path requires editing while the normal new-student flow does not.
+
+---
+
 ## Current Pipeline Philosophy
 
 The pipeline uses three layers of protection.

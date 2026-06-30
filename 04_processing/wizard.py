@@ -7,6 +7,7 @@ file moving, registry updates, and case-terms setup for you.
 Nothing typed here is sent anywhere - it all stays on this computer.
 """
 
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -127,6 +128,29 @@ def generate_parent_aliases(parent_name: str) -> list[dict]:
     return terms
 
 
+def add_ocr_concatenated_variants(terms: list[dict]) -> list[dict]:
+    """For every multi-word alias, also add a no-space variant.
+
+    OCR text extraction sometimes drops the space between words (e.g.
+    "Lorigene Salgado" -> "LorigeneSalgado"). Generating this variant
+    automatically means it doesn't have to be added by hand for every
+    new student.
+    """
+    seen = {(t["match"].casefold(), t["replacement"]) for t in terms}
+    expanded = list(terms)
+
+    for term in terms:
+        if " " not in term["match"]:
+            continue
+        concatenated = term["match"].replace(" ", "")
+        key = (concatenated.casefold(), term["replacement"])
+        if key not in seen:
+            expanded.append({"match": concatenated, "replacement": term["replacement"]})
+            seen.add(key)
+
+    return expanded
+
+
 def collect_parents() -> list[str]:
     parents: list[str] = []
     count = 1
@@ -178,6 +202,7 @@ def add_new_student(registry: dict) -> str:
     terms = generate_student_aliases(student_name, key)
     for parent_name in parents:
         terms.extend(generate_parent_aliases(parent_name))
+    terms = add_ocr_concatenated_variants(terms)
 
     # School staff/professional names (e.g. evaluator) are kept visible by
     # default - they are not added to the redaction list here. They are
@@ -225,14 +250,33 @@ def choose_doc_type() -> str:
         print("Please enter a valid number.")
 
 
+DATE_FORMATS = [
+    (re.compile(r"^\d{4}-\d{1,2}-\d{1,2}$"), "%Y-%m-%d"),
+    (re.compile(r"^\d{1,2}-\d{1,2}-\d{4}$"), "%m-%d-%Y"),
+    (re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$"), "%m/%d/%Y"),
+]
+
+
+def normalize_date(date_str: str) -> str | None:
+    """Accept MM-DD-YYYY, MM/DD/YYYY, or YYYY-MM-DD and normalize to
+    YYYY-MM-DD. Returns None if the string doesn't match a known
+    format or isn't a valid calendar date."""
+    for pattern, fmt in DATE_FORMATS:
+        if pattern.match(date_str):
+            try:
+                return datetime.strptime(date_str, fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                return None
+    return None
+
+
 def choose_date() -> str:
     while True:
-        date_str = prompt("Date on this document (YYYY-MM-DD)")
-        try:
-            datetime.strptime(date_str, "%Y-%m-%d")
-            return date_str
-        except ValueError:
-            print("Please enter the date as YYYY-MM-DD, e.g. 2026-04-21.")
+        date_str = prompt("Date on this document (YYYY-MM-DD, MM-DD-YYYY, or MM/DD/YYYY)")
+        normalized = normalize_date(date_str)
+        if normalized:
+            return normalized
+        print("Please enter the date as YYYY-MM-DD, MM-DD-YYYY, or MM/DD/YYYY, e.g. 2026-04-21.")
 
 
 def run_pipeline(pdf_path: Path, case_terms_path: Path, output_path: Path) -> tuple[int, list, list]:
@@ -277,8 +321,12 @@ def main() -> None:
 
     case_terms_path = CASES_DIR / key / "case_terms.yaml"
     if not case_terms_path.exists():
-        print(f"\nNo case_terms.yaml found for {key}. Copying the blank template -")
-        print("please fill it in before trusting the output.")
+        print(f"\nNo case_terms.yaml found for {key}. Copying the blank template to:")
+        print(f"  {case_terms_path}")
+        print("This template has no names filled in yet (this student wasn't created")
+        print("through the NEW student flow, which normally generates aliases")
+        print("automatically). Fill in the student/parent names before continuing,")
+        print("or this document won't be de-identified.")
         case_terms_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(CASE_TERMS_TEMPLATE, case_terms_path)
         input(f"Edit {case_terms_path}, then press Enter to continue...")
