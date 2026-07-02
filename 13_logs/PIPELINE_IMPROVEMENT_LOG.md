@@ -260,6 +260,70 @@ After processing:
 
 ---
 
+## 2026-07-02
+
+### Issue 010 — OCR-concatenated name aliases not matching when embedded inside larger tokens
+
+**Category:** Confirmed Bug  
+**Status:** Fixed (primary case); two edge-case variants documented below, not yet fixed
+
+**Discovery:**  
+During production processing of STUDENT_0010's MDA, a post-processing substring search (no word boundaries) found 66 occurrences of the concatenated alias "LielPutra" and many more of individual name components. The existing alias-pattern matcher (`\bLielPutra\b`) reported zero matches, meaning all 66 occurrences were bypassed during redaction and validation.
+
+**Root Cause — primary:**  
+The pipeline uses `\b` word boundaries on both sides of every alias pattern (regular and OCR-concatenated). Boundaries fire at the border between a word character and a non-word character. When OCR compression produces a token such as `SchoolNameLielPutraDateOfBirth` (the entire field concatenated into one word), both ends of "LielPutra" are surrounded by word characters, so `\b` never fires on either side.
+
+The OCR-concatenated aliases added in Issue 007 (e.g. "LielPutra") were intended to catch space-removed name variants, but they still used `\b`, so they matched only when the name appeared as a standalone token — not when embedded in a larger OCR run.
+
+**Fix:**  
+Added a `no_boundary` field to the `CaseTerm` dataclass (default `False`). When set, `_term_pattern` compiles a plain `re.escape(match_text)` pattern with no word-boundary anchors — a case-insensitive substring match.
+
+`add_ocr_concatenated_variants` in `wizard.py` now sets `no_boundary: true` on every alias it generates. This propagates to all newly generated and regenerated `case_terms.yaml` files automatically.
+
+Both `deidentify.py` (redaction) and `validate.py` (validation) use the `no_boundary` flag, so both layers are consistent.
+
+**Result:**  
+After regenerating STUDENT_0010's case_terms.yaml and reprocessing:
+- Substring occurrences of "LielPutra": 66 → 0
+- Substring occurrences of "Putra": 68 → 0
+- Both validation scans clean for student aliases
+
+**Backward compatibility:**  
+Existing case_terms.yaml files without the `no_boundary` field default to `False`, preserving previous behavior. Files created or regenerated after this fix automatically include the flag on OCR-concatenated variants.
+
+---
+
+### Issue 011 — Edge cases: OCR corruption and name at boundary of compressed token
+
+**Category:** Known Limitation / Future Work  
+**Status:** Detected — not auto-fixed; validator now flags both types
+
+**Discovery:**  
+After fixing Issue 010, a strengthened validator still flagged 3 remaining parent-name occurrences in STUDENT_0010's MDA:
+- Line 67: `Name:KarinaPutrra` — OCR corrupted "Putra" to "Putrra" (doubled r). Neither `\bKarina\b` nor the alias "KarinaPutra" matched, because the OCR artifact changed the string and merged it into a larger token.
+- Line 93: `erdadVitaliy)` — "Vitaliy" at the END of an OCR-compressed token. The char before "V" is a word character ("d"), so `\bVitaliy\b` fails. Our OCR-concatenated variant "VitaliyPutra" does not match here because "Putra" is not adjacent.
+- Line 965: `.Karinaprovides` — "Karina" at the START of an OCR-compressed token (a sentence like "Karina provides..." collapsed by OCR). The char before "K" is a non-word char (dot), but the char after "a" is a word char ("p"), so `\bKarina\b` fails.
+
+**Root cause pattern — edge case A (OCR character corruption):**  
+The alias "KarinaPutra" (no_boundary) would not match "KarinaPutrra" because the corrupted character (extra "r") changes the string. No regex alias-based approach can catch arbitrary character corruption without fuzzy matching, which introduces unacceptable false-positive risk.
+
+**Root cause pattern — edge case B (name at boundary of a non-name token):**  
+The alias generation creates "first name" and "last name" as standalone word-boundary aliases and "FirstLast" as a no_boundary alias. This covers name+name concatenation but not name+other-word (e.g. "Karinaprovides") or otherword+name (e.g. "erdadVitaliy") concatenations.
+
+**Validation improvement:**  
+`scan_for_remaining_aliases` now uses `_term_validation_pattern` instead of `_term_pattern`. For single-word terms ≥ 5 characters (constant `_ONE_SIDE_BOUNDARY_MIN_LEN`), validation uses a one-side boundary pattern: matches if a non-word character is present on at least one side. This catches "Name:Karina" and "Vitaliy)" while filtering false positives from short names (e.g. "Liel" at 4 chars) appearing inside common document words.
+
+**Result of validation improvement:**  
+The 3 genuine parent-name occurrences are now correctly flagged as warnings. The validator reports them by line number and term so the user can manually inspect those lines before upload.
+
+**Recommendation for future architectural fix:**  
+Both edge cases (OCR corruption and name at boundary of another word) predominantly occur in page headers and footers that pdfplumber extracts as part of the page body. Detecting and stripping or separately redacting header/footer regions using pdfplumber's bounding-box data would eliminate most of these occurrences without requiring fuzzy name matching.
+
+**Current working rule:**  
+When the validator reports alias warnings after the primary alias and OCR-variant matching passes, inspect the flagged lines manually. For lines that contain a clearly partial or corrupted name form, manually edit the Markdown before upload.
+
+---
+
 ## Working Rule
 
 A processed document is not ready for LLM use until:

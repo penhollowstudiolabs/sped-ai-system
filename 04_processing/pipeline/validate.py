@@ -26,6 +26,38 @@ from dataclasses import dataclass
 
 from pipeline.deidentify import CaseTerm, _term_pattern
 
+
+_ONE_SIDE_BOUNDARY_MIN_LEN = 5
+
+
+def _term_validation_pattern(match_text: str, no_boundary: bool = False) -> re.Pattern:
+    """Return a pattern used only for post-processing validation (not redaction).
+
+    Four tiers:
+    - no_boundary terms (OCR variants): plain substring, same as redaction.
+    - multi-word terms (contains a space): both-sides word boundary, same as
+      redaction. OCR-compressed forms are already covered by their no_boundary
+      variants.
+    - single-word terms >= _ONE_SIDE_BOUNDARY_MIN_LEN chars: one-side
+      boundary. Matches if there is a non-word character on at least one side.
+      Catches names at the edge of OCR-compressed tokens (e.g. "Name:Karina"
+      or "...Vitaliy)") while still filtering names purely embedded inside
+      unrelated long words.
+    - single-word terms < _ONE_SIDE_BOUNDARY_MIN_LEN chars: both-sides word
+      boundary (same as redaction). Short names (e.g. "Liel" at 4 chars)
+      appear as accidental substrings far too often with one-side matching.
+    """
+    if no_boundary:
+        return re.compile(re.escape(match_text), re.IGNORECASE)
+    if " " in match_text:
+        words = match_text.split(" ")
+        escaped = r"\s+".join(re.escape(w) for w in words)
+        return re.compile(r"\b" + escaped + r"\b", re.IGNORECASE)
+    esc = re.escape(match_text)
+    if len(match_text) >= _ONE_SIDE_BOUNDARY_MIN_LEN:
+        return re.compile(r"(?<!\w)" + esc + r"|" + esc + r"(?!\w)", re.IGNORECASE)
+    return re.compile(r"\b" + esc + r"\b", re.IGNORECASE)
+
 STUDENT_OR_PARENT_PREFIXES = ("[STUDENT_", "[PARENT_NAME]")
 
 # Deliberately loose heuristics, independent of the actual redaction
@@ -68,7 +100,7 @@ def scan_for_remaining_aliases(markdown: str, case_terms: list[CaseTerm]) -> lis
 
     lines = markdown.splitlines()
     for term in relevant_terms:
-        pattern = _term_pattern(term.match)
+        pattern = _term_validation_pattern(term.match, no_boundary=term.no_boundary)
         for line_number, line in enumerate(lines, start=1):
             if pattern.search(line):
                 warnings.append(AliasWarning(line_number=line_number, term=term.match))

@@ -145,7 +145,7 @@ def add_ocr_concatenated_variants(terms: list[dict]) -> list[dict]:
         concatenated = term["match"].replace(" ", "")
         key = (concatenated.casefold(), term["replacement"])
         if key not in seen:
-            expanded.append({"match": concatenated, "replacement": term["replacement"]})
+            expanded.append({"match": concatenated, "replacement": term["replacement"], "no_boundary": True})
             seen.add(key)
 
     return expanded
