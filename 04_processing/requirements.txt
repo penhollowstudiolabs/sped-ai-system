@@ -1,2 +1,4 @@
 pdfplumber
 pyyaml
+pypdfium2
+pytesseract

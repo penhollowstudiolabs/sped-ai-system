@@ -358,6 +358,52 @@ First names of 5+ characters are specific enough that substring matching is unli
 
 ---
 
+## 2026-07-06
+
+### Issue 013 — Image-only / scanned PDFs produced empty output
+
+**Category:** Confirmed Bug  
+**Status:** Fixed
+
+**Discovery:**  
+Attempting to process STUDENT_0012's MDA (and other PDFs in that case folder) produced an empty or near-empty Markdown file. Inspection showed the PDF had 27 pages and 0 embedded text characters — it is a scanned image-only PDF. The pipeline's pdfplumber extraction returned no words and no lines, which was silently treated as a completed extraction.
+
+**Root Cause:**  
+`extract_pdf` relied entirely on pdfplumber's text extraction. Scanned PDFs store pages as image data with no embedded text layer. pdfplumber returns 0 characters without error, so the pipeline proceeded to produce a valid but empty Markdown file. No detection or fallback existed.
+
+**Fix:**  
+Added an image-only detection and OCR fallback path to `extract.py`:
+
+1. Before text extraction, count total embedded characters across all pages.
+2. If `total_chars < page_count × _OCR_MIN_CHARS_PER_PAGE` (threshold: 20 chars/page), the document is treated as image-only.
+3. Print: `"No embedded text detected (N chars across P page(s)). Running full-page OCR..."`
+4. Render each page to a PIL image at 300 DPI using `pypdfium2`.
+5. OCR each image with Tesseract via `pytesseract`.
+6. Return `Line` objects with `font_size=0.0` and `is_bold=False`; heading detection falls back to the all-caps signal only (safe — `markdown_writer._heading_level` already guards `body_size <= 0`).
+7. Continue with the normal clean → de-identify → validate pipeline unchanged.
+
+On failure (Tesseract not installed, or Python packages missing), clear error messages are printed with install instructions and the pipeline returns an empty document rather than crashing.
+
+**Dependencies added:**  
+- `pytesseract` (Python wrapper for Tesseract)  
+- `pypdfium2` (PDF-to-image rendering, already present in venv)  
+- Tesseract v5.4.0 binary (Windows, UB-Mannheim installer, system-level)  
+Both packages added to `requirements.txt`.
+
+**Result:**  
+STUDENT_0012 MDA (27 image-only pages, 0 embedded chars):
+- OCR detection fired correctly
+- 1,222 lines extracted across 27 pages
+- 64,614-character Markdown output produced
+- 194 `[STUDENT_0012]` replacements, 37 `[PARENT_NAME]` replacements
+- Alias validation: 0 warnings
+- Pattern validation: 0 warnings
+
+**Limitation:**  
+OCR text does not carry font-size or bold metadata. Heading structure in OCR-processed documents relies on the all-caps signal only. Section headings that are not in all-caps will render as body text rather than headings. This is acceptable for reading comprehension in an LLM context.
+
+---
+
 ## Working Rule
 
 A processed document is not ready for LLM use until:
