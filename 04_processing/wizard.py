@@ -30,6 +30,14 @@ GENERIC_RULES_PATH = ASSETS_DIR / "deidentification_rules.yaml"
 CASE_TERMS_TEMPLATE = ASSETS_DIR / "case_terms.example.yaml"
 
 DOC_TYPES = ["MDA", "IEP", "progress_report", "other"]
+
+# Student first names at or above this length get a no_boundary alias so that
+# OCR-compressed forms like "CristianSomething" are caught even without a
+# surrounding word boundary. Names shorter than this threshold are too likely
+# to appear as substrings of unrelated words to safely use no_boundary.
+# Parent first-name aliases are not affected by this constant — see Issue 011.
+_STUDENT_FIRST_NAME_NO_BOUNDARY_MIN_LEN = 5
+
 DOC_TYPE_FILENAME_TAGS = {
     "MDA": "MDA",
     "IEP": "IEP",
@@ -100,7 +108,10 @@ def generate_student_aliases(student_name: str, key: str) -> list[dict]:
 
     terms = [{"match": student_name, "replacement": f"[{key}]"}]
     if first_name != student_name:
-        terms.append({"match": first_name, "replacement": f"[{key}]"})
+        first_name_term: dict = {"match": first_name, "replacement": f"[{key}]"}
+        if len(first_name) >= _STUDENT_FIRST_NAME_NO_BOUNDARY_MIN_LEN:
+            first_name_term["no_boundary"] = True
+        terms.append(first_name_term)
     if last_name and last_name != first_name:
         terms.append({"match": last_name, "replacement": f"[{key}]"})
         terms.append({"match": f"{last_name}, {first_name}", "replacement": f"[{key}]"})

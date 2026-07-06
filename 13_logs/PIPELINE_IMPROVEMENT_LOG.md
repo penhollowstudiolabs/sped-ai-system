@@ -324,6 +324,40 @@ When the validator reports alias warnings after the primary alias and OCR-varian
 
 ---
 
+## 2026-07-06
+
+### Issue 012 — Student first name missed when glued to adjacent OCR text
+
+**Category:** Confirmed Bug  
+**Status:** Fixed
+
+**Discovery:**  
+After fixing Issue 010, STUDENT_0011's processed MDA still contained 66 substring occurrences of the student's first name "Cristian" across 29 lines. The full-name OCR variant "CristianRuiz" (no_boundary) correctly caught all concatenated first+last forms (0 remaining). The standalone first-name alias "Cristian" used `\bCristian\b`, which requires a non-word character on both sides. In OCR-compressed narrative text, the student's first name frequently appears glued to adjacent words — e.g. "Cristianprovides" (sentence starting with first name, space removed) or within a larger OCR token — so both boundaries never fire simultaneously.
+
+**Root Cause:**  
+Issue 010 fixed the case where *first name + last name* are concatenated ("CristianRuiz"). It did not fix the case where the first name is merged with *other text* (not the last name). The first-name standalone alias still used `\b...\b`, so "CristianSomething" or "SomethingCristian" were missed entirely.
+
+**Fix:**  
+Added constant `_STUDENT_FIRST_NAME_NO_BOUNDARY_MIN_LEN = 5` in `wizard.py`.
+
+`generate_student_aliases` now sets `no_boundary: True` on the student first-name term when `len(first_name) >= _STUDENT_FIRST_NAME_NO_BOUNDARY_MIN_LEN`. Names below the threshold (e.g. "Liel" at 4 chars) continue using word-boundary matching to avoid false-positive replacements — short first names appear as accidental substrings of common document words too often to use substring matching safely.
+
+Parent first-name aliases are not affected by this change. Evidence from STUDENT_0010 showed 3 parent-name edge cases (see Issue 011), but the occurrence rate was low and no parent-first-name-only evidence justifies the broader change yet.
+
+**Result:**  
+After regenerating STUDENT_0011's case_terms.yaml and reprocessing:
+- "Cristian" substring count: 66 → 0
+- "Ruiz" substring count: 0 → 0 (unchanged)
+- "CristianRuiz" substring count: 0 → 0 (unchanged)
+- `[STUDENT_0011]` replacement tags: 114 → 180 (66 newly caught occurrences)
+- Alias validation: 29 warnings → 0
+- Pattern validation: 0 → 0
+
+**Threshold rationale:**  
+First names of 5+ characters are specific enough that substring matching is unlikely to corrupt unrelated words. First names of 1–4 characters (e.g. "Liel", "Hu") are too short and remain word-boundary matched.
+
+---
+
 ## Working Rule
 
 A processed document is not ready for LLM use until:
