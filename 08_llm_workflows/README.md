@@ -35,6 +35,7 @@ Workflow files are numbered in normal order of use, e.g.:
 
 ## Available Workflows
 
-| # | Workflow | Status |
-|---|---|---|
-| 001 | [Initialize Student Project](001%20-%20Initialize%20Student%20Project.md) | Production |
+| # | Workflow | Status | Output |
+|---|---|---|---|
+| 000 | [District and Site Guidance Synthesis](000%20-%20District%20and%20Site%20Guidance%20Synthesis.md) | Draft | `02_assets\district_knowledge\DISTRICT_GUIDANCE.md` |
+| 001 | [Initialize Student Project](001%20-%20Initialize%20Student%20Project.md) | Production | LLM project knowledge base (student-specific) |
