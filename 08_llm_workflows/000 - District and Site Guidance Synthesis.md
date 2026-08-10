@@ -2,7 +2,7 @@
 
 **Version:** 0.2 (Draft)  
 **Status:** Draft  
-**Last Updated:** 2026-07-07
+**Last Updated:** 2026-08-09
 
 ---
 
@@ -57,6 +57,15 @@ Gather as many of the following as are available. Not all are required — work 
 
 - The current version of `DISTRICT_GUIDANCE.md` from `02_assets\district_knowledge\`
 - The new document(s) that contain the changed or additional guidance
+
+**Local storage:**  
+Before running this workflow, place your source documents in:
+
+```
+02_assets\district_knowledge\source\
+```
+
+This folder is the designated local home for raw district and site guidance files. Storing them there keeps source materials traceable and available for future updates or re-synthesis. Files placed there are not automatically canonical — they become the basis for `DISTRICT_GUIDANCE.md` only after this workflow is run and the output is reviewed.
 
 Do not upload student-specific documents to this workflow. This workflow is for district and site guidance only.
 
