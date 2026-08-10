@@ -27,10 +27,21 @@ Phase 2: district guidance knowledge base. Stopped after committing the first Ph
 - Accommodation/modification language should be re-checked whenever the source document updates.
 - Graduation credit requirements (225-credit diploma, 130-credit Alternative Pathway) should be checked against current district policy annually.
 
+### Acceptance
+
+- `DISTRICT_GUIDANCE.md` accepted as the Phase 2 working foundation.
+- Acceptance date: 2026-08-09.
+- The six flags below remain as carried-forward verification items, not blockers to acceptance:
+  - Tentative ESY dates must be verified before operational use.
+  - The affirm timeline "within Z days" must be verified.
+  - The "BSLC" acronym is undefined.
+  - Progress report calendar dates are not captured.
+  - Accommodation/modification language should be checked when the source updates.
+  - Graduation credit requirements should be checked against current district policy.
+
 ### Recommended next action
 
-- Manually review `DISTRICT_GUIDANCE.md` for usability before relying on it in casework.
-- Only after acceptance, plan the next workflow that consumes it (not started).
+- Only now that the foundation is accepted, plan the next workflow that consumes it (not started).
 
 ## Phase 1 (prior phase, still current)
 
