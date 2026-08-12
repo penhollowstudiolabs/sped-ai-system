@@ -143,13 +143,25 @@ This workflow includes a mandatory human-review checkpoint before any file is ch
 * The case manager must confirm the update accurately reflects the new document(s) and did not drop or distort information from the prior profile.
 * Before the existing project-profile file is overwritten, the prior version must be preserved at:
 
-  `05_safe_output\<STUDENT_FOLDER>\profile_history\<NUMERIC_PREFIX>_PROJECT_PROFILE_YYYY-MM-DD_PRE_UPDATE.md`
+  `05_safe_output\<STUDENT_FOLDER>\profile_history\<NUMERIC_PREFIX>_PROJECT_PROFILE_YYYY-MM-DD_HHMMSS_PRE_UPDATE.md`
 
-  Example: `05_safe_output\STUDENT_0014\profile_history\0014_PROJECT_PROFILE_2026-08-11_PRE_UPDATE.md`
+  Example: `05_safe_output\STUDENT_0014\profile_history\0014_PROJECT_PROFILE_2026-08-11_213045_PRE_UPDATE.md`
 
-  The `YYYY-MM-DD` in the filename is the date of this update (the date the prior version is being superseded), not the date of the profile's original creation. `profile_history\` is student-local and remains inside the gitignored `05_safe_output` boundary — it is not committed to Git, consistent with all other student case artifacts. Workflow 002 must not overwrite the existing profile unless the prior version has been preserved recoverably at this path first.
+  The `YYYY-MM-DD_HHMMSS` in the filename is the date and time of this update (the moment the prior version is being superseded), not the date of the profile's original creation. The timestamp makes each backup collision-safe even if a student's profile is updated more than once on the same day.
+
+  Rules for this backup step:
+  - Create `profile_history\` if it does not already exist.
+  - Copy the current (pre-update) profile into `profile_history\` before overwriting the live profile.
+  - Verify that the backup copy exists before replacing the live profile.
+  - If the intended backup target already exists at that exact path, stop. Never overwrite profile history.
+  - `profile_history\` is student-local and remains inside the gitignored `05_safe_output` boundary — it is not committed to Git, consistent with all other student case artifacts.
 * Only after this review, and only after the prior version has been preserved as above, does the case manager save the reviewed update to the file path specified in Local File Convention, overwriting the prior version.
 * Do not save or apply the update automatically. Workflow 002 produces a proposal; the case manager decides whether and how to apply it.
+* **Synchronize the student's LLM project after saving locally.** The exported local project profile and the LLM project context are both part of the case-specific runtime state — saving the local file alone does not complete this workflow. After the reviewed update is accepted and saved locally:
+  - Add or replace the reviewed updated profile in the student's LLM project.
+  - Confirm the newly incorporated document is also represented in the LLM project context (uploaded, not just referenced).
+  - If the LLM platform does not allow replacing prior files/context directly, add the reviewed updated profile with a clear current-version label, and document that the superseded profile in that project should no longer be used.
+  - Do not treat the update as complete if the operational LLM project still points to stale context — a locally saved file that hasn't been reflected in the LLM project leaves the project working from outdated information.
 * If the case manager identifies an error or omission during review, correct it before saving, or re-run the workflow with clarified inputs.
 
 ---
