@@ -4,7 +4,7 @@
 **Synthesized:** 2026-08-09  
 **Source documents:** 04_IUSD_IEP_Best_Practice_Guidelines_Clean_OCR.md, IEP Document Considerations.md, Accommodations_Modifications Internal Resource.md, Progress On Goals Resource Guide.md, IEP Bank.md  
 **Workflow:** Workflow 000 — District and Site Guidance Synthesis, Mode A (Initial Build)  
-**Status:** First draft — human review required before treating as canonical
+**Status:** Accepted as the Phase 2 working foundation (accepted 2026-08-09). Acceptance reflects that this document is usable as the working reference; it does not resolve update-sensitive calendar items or open verification flags — see Section 8, Gaps and Uncertainties, before relying on any date-specific or unverified detail.
 
 ---
 
@@ -160,7 +160,7 @@ ESY rationale language:
 
 ESY services are for maintaining previously acquired critical skills — not for introducing new instruction or accelerating progress.
 
-**Tentative 2026–2027 ESY dates listed in the source:** 6/14/2027–7/09/2027, with no school on 6/18/2027 and 7/5/2027. The source document itself labels these as "Tentative Dates." Verify current ESY dates before using in an IEP or parent communication.
+ESY calendar dates (program start/end dates and non-attendance days) change from year to year and are update-sensitive; they are not reproduced here as durable guidance. The eligibility and rationale guidance above is durable and does not depend on the calendar year. Verify the current ESY calendar with your Program Specialist or the current district ESY communication before using specific dates in an IEP or parent communication. (The source document's dates for the upcoming ESY period were themselves labeled "Tentative Dates" and had not been finalized.)
 
 ### Assistive Technology
 
@@ -216,7 +216,7 @@ When a draft IEP was sent home in advance, do not read every page line by line. 
 ### After the Meeting
 
 - Send the finalized IEP home for parent signatures within 24 hours.
-- **Affirm (save) the IEP promptly** after the Offer of FAPE is presented — even if the IEP is not yet signed. (Exception: Initial IEPs require a signature before affirming.) The Best Practice Guidelines contain an unclear "within Z days" reference for the general affirm timeline. Verify the current district expectation before using a specific number of days.
+- **Affirm (save) the IEP promptly** after the Offer of FAPE is presented — even if the IEP is not yet signed. (Exception: Initial IEPs require a signature before affirming.) Affirming within approximately 2 days is used locally as an operational practice target, not a confirmed binding legal or district-wide deadline. The Best Practice Guidelines contain an unclear "within Z days" reference for the general affirm timeline, and a separate "within 7 days" reference in the same source applies only to the narrow Reevaluation DNQ Stay-Put procedure. Verify the current district expectation before treating any specific number of days as a requirement.
 - Affirming steps: (1) Meeting Information & Signature and Plan Information; (2) CALPADS Data; (3) Select Forms used in the meeting. For multi-part IEPs, wait to affirm until all parts are completed.
 - Share the updated "IEP at a Glance" (future version) with all service providers.
 - Upload required documents to SEIS: signed signature page, signed meeting notice, signed excusal forms, paginated documents within the IEP (attendance sheet, any rubrics/communication logs referenced in the IEP), assessment documents for reevaluations.
@@ -305,7 +305,7 @@ Each reporting period requires: number of progress reports = (grade-level report
 | PWN | Prior Written Notice — required written notification when the district proposes or refuses to initiate or change identification, evaluation, educational placement, or the provision of FAPE |
 | APR | Annual Plan Review — the annual IEP meeting |
 | Future IEP | The active draft IEP in SEIS being prepared for an upcoming Initial, APR, or Reevaluation |
-| Affirm | To save/finalize an IEP in SEIS; required within 2 days of presenting the Offer of FAPE |
+| Affirm | To save/finalize an IEP in SEIS. Affirming within approximately 2 days of presenting the Offer of FAPE is a common local operational target, not a confirmed binding deadline — see Section 5 (After the Meeting) and Section 8 (Gaps and Uncertainties) for source uncertainty on the general affirm timeline |
 | Red File | The student's special education hard-copy file maintained at the school site |
 | IVA | Irvine Virtual Academy — district virtual school; if Offer of FAPE, School of Attendance = San Joaquin K–12 |
 | Multidisciplinary Report / MDR | District assessment report produced by the school psychologist and other evaluators |
@@ -321,7 +321,7 @@ Each reporting period requires: number of progress reports = (grade-level report
 | 225 Diploma | Standard high school diploma earned by completing the district's 225-credit graduation requirements |
 | Alternative Pathway to a Diploma | 130-credit diploma pathway for students eligible for the CAA or meeting specific exemption criteria |
 | Certificate of Completion | For students working toward an educational program aligned with IEP goals rather than diploma requirements |
-| Education Specialist | Licensed special education teacher; term used interchangeably with "Education Specialist" in district documents |
+| Education Specialist | Licensed special education teacher; the credentialed role that functions locally as the Case Manager / Case Carrier (see above) |
 
 **SEIS service code order convention:** Services are listed in ascending service code order (e.g., 330 SAI is listed before 415 Language and Speech).
 
@@ -331,9 +331,9 @@ Each reporting period requires: number of progress reports = (grade-level report
 
 ## 8. Gaps and Uncertainties
 
-**Unclear affirm timeline:** The Best Practice Guidelines (Captures 006–007) contain the phrase "within Z days" for affirming the IEP, and the intended number is not legible or otherwise recoverable from the source text. A separate reference elsewhere in the same source ("Affirm the IEP within 7 days") applies specifically to the Reevaluation DNQ Stay-Put procedure and should not be generalized to the standard affirm timeline without verification. Confirm the current district expectation for the general affirm-timeline number of days before treating any specific figure as definitive.
+**Unclear affirm timeline:** The Best Practice Guidelines (Captures 006–007) contain the phrase "within Z days" for affirming the IEP, and the intended number is not legible or otherwise recoverable from the source text. Locally, affirming within approximately 2 days of the Offer of FAPE is commonly treated as an operational practice target, but the current source packet does not cleanly establish this — or any specific number — as a binding legal or district-wide deadline. A separate reference elsewhere in the same source ("Affirm the IEP within 7 days") applies specifically to the Reevaluation DNQ Stay-Put procedure; seven days is sometimes understood more broadly as an outer or legal-adjacent expectation, but that should not be assumed to generalize to the standard affirm timeline without verification. Confirm the current district expectation for the general affirm-timeline number of days before treating any specific figure — 2, 7, or otherwise — as definitive.
 
-**Outdated ESY dates in IEP Bank:** The IEP Bank source document contains ESY program information from 2023 (dates: 6/12/2023–7/12/2023, service sites including Meadow Park, Cypress Village, South Lake MS, Woodbridge HS). These dates are clearly from a prior school year. The current ESY dates from the Best Practice Guidelines (2026–2027) are 6/14/2027–7/09/2027. The IEP Bank's ESY section should not be treated as current for planning purposes.
+**Outdated ESY dates in IEP Bank:** The IEP Bank source document contains ESY program information from 2023 (dates: 6/12/2023–7/12/2023, service sites including Meadow Park, Cypress Village, South Lake MS, Woodbridge HS). These dates are clearly from a prior school year and should not be used. The Best Practice Guidelines source separately lists dates for the upcoming ESY period (6/14/2027–7/09/2027), which the source itself labels "Tentative Dates" and had not finalized. Neither the IEP Bank's nor the Best Practice Guidelines' ESY dates should be treated as durable guidance — verify the current ESY calendar before operational use.
 
 **BSLC program:** Referenced as a service setting option in the Best Practice Guidelines service section. The acronym is not defined in any of the five source documents. Definition and applicability should be confirmed with your Program Specialist or site administrator.
 
