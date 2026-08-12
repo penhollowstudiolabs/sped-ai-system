@@ -278,7 +278,8 @@ Only Workflow 001 is currently implemented. All remaining workflows exist as pla
 2. Upload all available de-identified Markdown files for that student.
 3. Run Workflow 001 — Initialize Student Project using the uploaded documents as context.
 4. The LLM builds a comprehensive student profile, chronological timeline, goal analysis, supports summary, project working memory, missing-information inventory, questions for the case manager, and confidence ratings.
-5. The resulting project knowledge base is the foundation for all future case-management interactions with that student.
+5. Export/save the generated profile locally to `05_safe_output\<STUDENT_FOLDER>\<NUMERIC_PREFIX>_PROJECT_PROFILE.md` (e.g., `05_safe_output\STUDENT_0014\0014_PROJECT_PROFILE.md`), where `<NUMERIC_PREFIX>` matches the numeric prefix already used by that student's safe-output documents. This file remains local and gitignored, like all other student case artifacts.
+6. The resulting project knowledge base — both the LLM project and the exported profile file — is the foundation for all future case-management interactions with that student.
 
 ---
 

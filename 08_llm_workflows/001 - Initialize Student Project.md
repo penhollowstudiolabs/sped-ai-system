@@ -122,7 +122,7 @@ Include:
 * current priorities  
 * major concerns
 
-This section should serve as the project's ongoing working memory and be updated by future workflows rather than recreated from scratch.
+This section should serve as the project's ongoing working memory and be updated by future workflows rather than recreated from scratch. Once exported (see Export Instructions below), the saved file — not this in-chat section alone — is the persistent working-memory artifact that future workflows update incrementally.
 
 ---
 
@@ -193,6 +193,21 @@ Future workflows should update this understanding incrementally as new documents
 
 ---
 
+# **Export Instructions**
+
+After the LLM generates the student profile, save/export the full output locally to:
+
+`05_safe_output\<STUDENT_FOLDER>\<NUMERIC_PREFIX>_PROJECT_PROFILE.md`
+
+Example: `05_safe_output\STUDENT_0014\0014_PROJECT_PROFILE.md`
+
+- `<STUDENT_FOLDER>` is the student's folder key (e.g., `STUDENT_0014`).
+- `<NUMERIC_PREFIX>` is the same numeric prefix already used by that student's safe-output documents (e.g., `0014`).
+
+This exported file is the persistent working-memory artifact for the project. It remains local and gitignored, consistent with all other student case artifacts. Future workflows update this file incrementally rather than recreating it from scratch.
+
+---
+
 # **Quality Check**
 
 Before considering this workflow complete, verify that:
@@ -213,7 +228,7 @@ Before considering this workflow complete, verify that:
 
 **Workflow 002 — Update Student Project**
 
-Use Workflow 002 whenever additional documents are added after project initialization.
+Use Workflow 002 whenever additional documents are added after project initialization. Workflow 002 updates the exported `<NUMERIC_PREFIX>_PROJECT_PROFILE.md` file (see Export Instructions above) rather than recreating it.
 
 Do not repeat Workflow 001 unless the project is intentionally being rebuilt from scratch.
 
