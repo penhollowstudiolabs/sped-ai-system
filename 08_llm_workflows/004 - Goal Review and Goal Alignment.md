@@ -184,6 +184,13 @@ Use this controlled taxonomy for each goal, while preserving important original 
 - **Regression / Material Change in Performance**
 - **Insufficient Evidence**
 
+**Interpretive heuristic (Substantial vs. Partial Progress).** These anchors exist to improve consistency across runs — they are not a formula, and classification remains a professional, evidence-based judgment:
+
+- **Substantial Progress** may generally be considered when the student has achieved more than roughly half of the needed gain toward criterion and the available evidence shows a reasonably consistent positive trend.
+- **Partial Progress** may generally be considered when some measurable gain is documented but the student has achieved less than roughly half of the needed gain, the trend is inconsistent, or the evidence does not otherwise support a stronger classification.
+
+Do not classify solely from arithmetic. Evidence quality, number of data points, consistency, context, and goal structure still matter, and a percentage-of-needed-gain calculation is not required for every goal. If current status cannot be responsibly determined from the available evidence, use **Insufficient Evidence** rather than forcing a classification — and never interpolate or project a missing data point to arrive at one.
+
 ---
 
 # Goal-Disposition Taxonomy
@@ -229,6 +236,7 @@ Rules:
 - If the Present Levels provided are not the human-reviewed Workflow 003 output, apply the **PROVISIONAL — NOT FOR ANNUAL IEP DECISION-MAKING** label exactly as specified in Source Readiness / Evidence Readiness Check, at the top of the output. Do not omit, soften, or bury this label.
 - If only one goal is provided, apply the single-goal incompleteness note and do not attempt full cross-goal synthesis as though the complete current goal set were available.
 - When evaluating goal construction against `DISTRICT_GUIDANCE.md`, cite the specific rule being applied. Do not apply a district-guidance rule that is not explicitly present in the file, and do not expand district requirements beyond what is written there.
+- Never infer a student's program/pathway status (e.g., CAA vs. non-CAA) from indirect clues such as credit counts, diploma language, course patterns, age, or grade. Use only a direct, explicit statement in an approved source. When pathway status is not directly confirmed, state exactly: "Program/pathway status is not confirmed from available approved sources; short-term-objective requirements require human verification." This applies wherever this workflow addresses missing program-status information, not only in the district-guidance construction check.
 
 ---
 
@@ -258,7 +266,7 @@ Repeat the following structure for each existing goal:
   - Does the goal connect directly to a challenge documented in present levels, as district guidance requires?
   - Does the goal name a specific intervention or curriculum in the goal text? District guidance prohibits this in both the Goals and Services sections — broad description of the need is required instead, with parenthetical examples permitted.
   - If the goal references supplemental materials (e.g., a word list or rubric), are they included in the goal text or paginated within the IEP, as district guidance requires?
-  - If short-term objectives are documented, are they present when the student's program requires them (e.g., CAA pathway)? Note this as a flag for case-manager confirmation — program-pathway status is not something this workflow determines.
+  - If short-term objectives are documented, are they present when the student's program requires them (e.g., CAA pathway)? Program/pathway status must be based only on direct approved source documentation (e.g., an explicit eligibility or program statement) — never inferred from credit counts, diploma language, course patterns, age, grade, or other indirect clues. If pathway status is not directly confirmed in available sources, state exactly: "Program/pathway status is not confirmed from available approved sources; short-term-objective requirements require human verification." Do not make a pathway determination.
   - District guidance also references an IUSD Goal Quality Rubric that is not reproduced in `DISTRICT_GUIDANCE.md`. This workflow cannot evaluate a goal against that rubric directly and must not invent its contents — note this as a known evaluation gap when relevant.
 
   **(b) Student-specific evidence issues**, identified only when supported by this student's own documented record: baseline no longer reflects current functioning; measurement method does not match the target skill; criterion appears disconnected from current evidence; the goal combines multiple skills in a way that makes progress difficult to interpret; available progress evidence does not measure what the goal says should be measured; goal language is ambiguous; or current student need has shifted materially.
