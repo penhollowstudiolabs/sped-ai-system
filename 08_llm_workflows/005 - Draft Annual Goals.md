@@ -280,6 +280,19 @@ For each authorized goal area with a draft actually produced, include:
 - **District-Guidance Check** — confirmation of applicable documented construction requirements (condition/behavior/criterion/timeline, present-levels connection, no named curricula, supplemental-material handling, short-term-objective applicability, program/pathway status). Do not claim compliance with the unreproduced IUSD Goal Quality Rubric.
 - **Human-Review Flags** — any unresolved issues or drafting judgments requiring professional review.
 
+**Blocked-Goal Output Shape.** For a goal area where drafting is stopped under Workflow 004 Disposition Handling or Failure / Stop Conditions, produce this reduced structure instead of the full structure above:
+
+- **Goal Area** — the skill/domain being addressed.
+- **Workflow 004 Direction** — the human-reviewed disposition and the drafting authorization that was requested for this run.
+- **Documented Baseline / Current Performance** — only the evidence actually available; preserve missing or incomplete data as missing, never estimated or projected.
+- **Drafting Stop Reason** — the specific stop condition that applies (e.g., Insufficient Evidence / Human Review disposition; insufficient usable baseline; absent authorization) and what would need to be resolved before drafting could be attempted.
+- **Evidence / Source Trace** — the approved sources reviewed for this goal area.
+- **Human-Review Flags** — what is missing or unresolved, and what the case manager should do next.
+
+A blocked goal area does not require, and must not include, the construction-oriented fields used for a drafted goal: **Draft Annual Goal**, **Goal Components**, **Present-Levels Alignment** (for construction purposes), or **District-Guidance Check** — none of these can be meaningfully produced when no goal was drafted. If a consistent field list across drafted and blocked goals is useful for output formatting, **Draft Annual Goal** may be retained as a field populated only with `NOT DRAFTED — WORKFLOW 005 STOP CONDITION` (or equivalent) — never with substantive goal language, partial goal components, or a fallback draft.
+
+The Blocked-Goal Output Shape exists only to standardize reporting after drafting has already been stopped under an existing rule. It does not create a new pathway to drafting, does not weaken or reinterpret any Disposition Handling rule or Failure / Stop Condition, does not perform a construction-quality analysis on a goal that was never drafted, does not use Present-Levels alignment to override a blocking disposition, and does not repeat or replace Workflow 004's Goal Review / Goal Alignment analysis.
+
 **Overall Summary**, after the individual goal drafts:
 
 - Goals drafted.

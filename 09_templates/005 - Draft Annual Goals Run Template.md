@@ -117,6 +117,8 @@ For each authorized goal area with a draft actually produced:
 8. District-Guidance Check
 9. Human-Review Flags
 
+For each authorized goal area where drafting is stopped, use the reduced Blocked-Goal Output Shape defined in `08_llm_workflows\005 - Draft Annual Goals.md` (Expected Output) instead of the full structure above.
+
 Followed by one **Overall Summary** covering: goals drafted; goals for which no draft was required; goals blocked for insufficient evidence; potential goal areas not drafted because authorization was absent; and any evidence or program-status issues needing resolution.
 
 The required content of each element is defined in `08_llm_workflows\005 - Draft Annual Goals.md` and is not repeated here.
