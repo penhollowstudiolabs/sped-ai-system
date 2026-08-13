@@ -2,7 +2,7 @@
 
 **Version:** 1.0
 **Status:** Draft
-**Last Updated:** 2026-08-11
+**Last Updated:** 2026-08-12
 
 ---
 
@@ -70,19 +70,22 @@ This file is local and gitignored, consistent with all other student case artifa
 
 # **Step-by-Step Procedure**
 
-1. Locate the student's exported project-profile file using the convention above.
+1. Locate the student's exported project-profile file (the working profile) using the convention above.
 2. If the file does not exist, stop. Do not proceed with an update. See Failure/Stop Conditions.
-3. Upload the existing project-profile file to the LLM as context.
+3. Upload the existing working profile to the LLM as context.
 4. Upload the new document(s) to be incorporated.
-5. Run the LLM Prompt Structure (below) to generate a proposed updated profile.
-6. Review the proposed update against the Human Review Requirements (below).
-7. Only after human review, save the reviewed update over the existing project-profile file at the same path, replacing the prior version.
+5. Run the LLM Prompt Structure (below) to generate the **Stage A — Proposed Update Package** (see Expected Output).
+6. Review the Proposed Update Package against the Human Review Requirements (below), including the Human-Review Correction Checklist, and apply any corrections needed.
+7. Once the case manager accepts the update, produce the **Stage B — Accepted Profile-Only Artifact** (see Expected Output). Do not generate this automatically alongside Stage A.
+8. Back up the prior working profile using the Local Backup Convention (below) before any replacement.
+9. Replace the working profile at `05_safe_output\<STUDENT_FOLDER>\<NUMERIC_PREFIX>_PROJECT_PROFILE.md` with the Stage B artifact.
+10. Synchronize the student's LLM project with the accepted/current profile and the newly incorporated document (see Human Review Requirements).
 
 ---
 
 # **LLM Prompt Structure**
 
-Use the uploaded existing project profile and the newly uploaded document(s) to produce an **updated** version of the project profile. Do not discard information from the existing profile unless it is directly contradicted or superseded by the new document(s).
+Use the uploaded existing working profile and the newly uploaded document(s) to produce the Stage A Proposed Update Package — an **updated** version of the project profile plus the three accompanying deliverables described in Expected Output. Do not discard information from the existing profile. If the new document(s) directly contradict or supersede prior information, preserve the prior statement where needed for context, add the new evidence, and flag the change or conflict rather than silently deleting the prior content.
 
 For each section of the existing profile:
 
@@ -102,28 +105,44 @@ Rules:
 * Clearly distinguish facts from reasonable inferences.
 * If the new document(s) disagree with the existing profile, explain the discrepancy rather than silently resolving it.
 * Preserve uncertainty whenever evidence is incomplete.
+* Unaffected sections and unresolved items must be carried forward without silent deletion, compression, paraphrase, cleanup, or shortening. If an item is unaffected by the new document(s), preserve it exactly as it appeared in the existing profile, unless the case manager explicitly approves a change.
 * State explicitly, at the top of the output, which document(s) were newly incorporated in this update.
 
 ---
 
 # **Expected Output**
 
-This workflow produces four clearly separated deliverables:
+Workflow 002 produces output in two distinct stages. Do not conflate them, and do not let Stage A scaffolding leak into Stage B.
+
+### Stage A — Proposed Update Package
+
+Generated first, for human review. Contains four clearly separated deliverables:
 
 1. **Complete proposed updated project profile** — the full project-profile document in the same structure as the original (all sections from Workflow 001 preserved), with new information from the newly uploaded document(s) incorporated and a brief note at the top identifying which document(s) triggered this update and the date of the update.
 2. **Concise change summary** — a short, separate summary identifying what was added, what was revised, and what was deliberately left unchanged.
 3. **Conflicts/uncertainties list** — any point where the new document(s) disagree with the existing profile, or where the correct update is not clear from the documents alone.
 4. **Human-review flags** — a distinct list of items that specifically require case-manager judgment before the update is accepted (e.g., a discrepancy that cannot be resolved from the documents, a goal status change, an eligibility change).
 
-Unaffected content must be carried forward without silent deletion, compression, or substantive paraphrase. If a section is unaffected by the new document(s), reproduce it as it appeared in the existing profile rather than shortening or rewording it.
+Unaffected sections and unresolved items must be carried forward without silent deletion, compression, paraphrase, cleanup, or shortening. If an item is unaffected by the new document(s), preserve it exactly as it appeared in the existing profile, unless the case manager explicitly approves a change.
 
-This output is a **proposed** update. It is not automatically saved or applied.
+The Proposed Update Package is not automatically saved or applied, and it never directly replaces the working profile (see Human Review Requirements).
+
+### Stage B — Accepted Profile-Only Artifact
+
+Created only after the case manager has completed human review and made all review decisions, including any corrections identified through the Human-Review Correction Checklist. It is not generated automatically alongside Stage A.
+
+The Accepted Profile-Only Artifact:
+
+* Contains only the live Student Project File content — the same structure and sections as a Workflow 001 profile.
+* Excludes proposal labels, correction-pass metadata, quality-check notes, the Stage A deliverables (change summary, conflicts/uncertainties list, human-review flags), review commentary, and human-review reminders. None of that scaffolding belongs in the working profile.
+* Reflects any corrections the case manager applied during review.
+* Is the only artifact that may replace the working profile, and only after the prior version has been backed up (see Local Backup Convention).
 
 ---
 
 # **Quality Check**
 
-Before considering the proposed update ready for human review, verify that:
+Before considering the Stage A Proposed Update Package ready for human review, verify that:
 
 * Every newly uploaded document was incorporated.
 * No section was recreated from scratch when it could have been carried forward.
@@ -137,32 +156,62 @@ Before considering the proposed update ready for human review, verify that:
 
 # **Human Review Requirements**
 
-This workflow includes a mandatory human-review checkpoint before any file is changed:
+This workflow includes a mandatory human-review checkpoint before any file is changed. Human review operates on the Stage A Proposed Update Package; nothing is written to the working profile until this section is complete.
 
-* The case manager must read the full proposed updated profile before it replaces the existing file.
+* The case manager must read the full Stage A Proposed Update Package before making any decision.
 * The case manager must confirm the update accurately reflects the new document(s) and did not drop or distort information from the prior profile.
-* Before the existing project-profile file is overwritten, the prior version must be preserved at:
+* The case manager must run through the Human-Review Correction Checklist (below) and correct any issue found before proceeding.
 
-  `05_safe_output\<STUDENT_FOLDER>\profile_history\<NUMERIC_PREFIX>_PROJECT_PROFILE_YYYY-MM-DD_HHMMSS_PRE_UPDATE.md`
+## Human-Review Correction Checklist
 
-  Example: `05_safe_output\STUDENT_0014\profile_history\0014_PROJECT_PROFILE_2026-08-11_213045_PRE_UPDATE.md`
+Based on findings from a controlled operational test of this workflow, the reviewer should specifically check for:
 
-  The `YYYY-MM-DD_HHMMSS` in the filename is the date and time of this update (the moment the prior version is being superseded), not the date of the profile's original creation. The timestamp makes each backup collision-safe even if a student's profile is updated more than once on the same day.
+* Arithmetic or service-minute unit errors.
+* Unsupported trend language — e.g., describing progress as "accelerating" when the data only show upward movement, not an increasing rate.
+* Claims that a data point is dated, or tied to a specific date, when the source date was redacted.
+* A mismatch between the number of questions/gaps listed in the profile itself and the number listed in the change summary.
+* False claims that a section was reproduced verbatim when text was in fact added, removed, or reworded.
+* Silent deletion or shortening of any unresolved item (open question, gap, or conflict) that should have been carried forward.
+* Missing or incomplete conflict/uncertainty flags — any discrepancy between the new document(s) and the prior profile that wasn't surfaced.
 
-  Rules for this backup step:
-  - Create `profile_history\` if it does not already exist.
-  - Copy the current (pre-update) profile into `profile_history\` before overwriting the live profile.
-  - Verify that the backup copy exists before replacing the live profile.
-  - If the intended backup target already exists at that exact path, stop. Never overwrite profile history.
-  - `profile_history\` is student-local and remains inside the gitignored `05_safe_output` boundary — it is not committed to Git, consistent with all other student case artifacts.
-* Only after this review, and only after the prior version has been preserved as above, does the case manager save the reviewed update to the file path specified in Local File Convention, overwriting the prior version.
-* Do not save or apply the update automatically. Workflow 002 produces a proposal; the case manager decides whether and how to apply it.
-* **Synchronize the student's LLM project after saving locally.** The exported local project profile and the LLM project context are both part of the case-specific runtime state — saving the local file alone does not complete this workflow. After the reviewed update is accepted and saved locally:
-  - Add or replace the reviewed updated profile in the student's LLM project.
-  - Confirm the newly incorporated document is also represented in the LLM project context (uploaded, not just referenced).
-  - If the LLM platform does not allow replacing prior files/context directly, add the reviewed updated profile with a clear current-version label, and document that the superseded profile in that project should no longer be used.
-  - Do not treat the update as complete if the operational LLM project still points to stale context — a locally saved file that hasn't been reflected in the LLM project leaves the project working from outdated information.
-* If the case manager identifies an error or omission during review, correct it before saving, or re-run the workflow with clarified inputs.
+## Local Backup Convention
+
+Before the working profile is replaced, the prior version must be backed up at:
+
+`05_safe_output\<STUDENT_FOLDER>\profile_history\<NUMERIC_PREFIX>_PROJECT_PROFILE_YYYY-MM-DD_HHMM_PRE_UPDATE.md`
+
+Example: `05_safe_output\STUDENT_0014\profile_history\0014_PROJECT_PROFILE_2026-08-11_2130_PRE_UPDATE.md`
+
+The `YYYY-MM-DD_HHMM` in the filename is the date and time, to the minute, of this update — the moment the prior version is being superseded — not the date of the profile's original creation.
+
+Rules for this backup step:
+
+* Create `profile_history\` if it does not already exist.
+* Copy the current (pre-update) working profile into `profile_history\` before overwriting it.
+* Verify the backup copy exists before replacing the working profile.
+* If the intended backup filename already exists, stop. Never overwrite profile history. Proceed only with a clearly unique suffix if the case manager explicitly approves it.
+* `profile_history\` is student-local and remains inside the gitignored `05_safe_output` boundary — it is not committed to Git, consistent with all other student case artifacts.
+
+## Replacing the Working Profile
+
+* The Stage A Proposed Update Package must never replace the working profile directly.
+* Only the Stage B Accepted Profile-Only Artifact may replace:
+
+  `05_safe_output\<STUDENT_FOLDER>\<NUMERIC_PREFIX>_PROJECT_PROFILE.md`
+
+  — and only after the prior version has been backed up per the Local Backup Convention above.
+* Do not save or apply any update automatically. Workflow 002 produces a proposal (Stage A); the case manager decides whether and how to accept it before Stage B is created and applied.
+
+## Synchronizing the Student LLM Project
+
+After the Stage B Accepted Profile-Only Artifact replaces the working profile locally, synchronize the student's LLM project with the accepted/current profile and the newly incorporated document. The exported local profile and the LLM project context are both part of the case-specific runtime state — saving the local file alone does not complete this workflow.
+
+* Add or replace the accepted profile in the student's LLM project.
+* Confirm the newly incorporated document is also represented in the LLM project context (uploaded, not just referenced).
+* If the LLM platform does not allow replacing prior files/context directly, add the accepted profile with a clear current-version label, and document that the superseded profile in that project should no longer be used.
+* Do not treat the update as complete if the operational LLM project still points to stale context — a locally saved file that hasn't been reflected in the LLM project leaves the project working from outdated information.
+
+If the case manager identifies an error or omission at any point during review, correct it before Stage B is created, or re-run the workflow with clarified inputs.
 
 ---
 
@@ -194,3 +243,4 @@ Stop and do not proceed only if any of the following are true:
 * **No new document is available to incorporate.** Stop; there is nothing for this workflow to do.
 * **The uploaded "existing profile" does not match the expected structure** (e.g., missing the Current Student Snapshot section), such that the baseline/profile identity cannot be trusted. Stop and flag this as a possible Workflow 001 output or export issue rather than proceeding with an uncertain baseline.
 * **Source integrity or document relevance is uncertain** — for example, it is unclear whether an uploaded document actually belongs to this student, or whether it is genuinely new versus already reflected in the profile — to a degree that no safe proposed update can be produced without guessing. Stop and ask the case manager to confirm before proceeding.
+* **The intended profile-history backup filename already exists.** Stop rather than overwrite profile history; proceed only with a clearly unique suffix if the case manager explicitly approves it.
