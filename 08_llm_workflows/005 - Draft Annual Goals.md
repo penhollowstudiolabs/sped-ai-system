@@ -183,7 +183,8 @@ Apply these rules per goal area, based on the human-reviewed Workflow 004 dispos
 - Prefer the most current reliable evidence when appropriate, while still surfacing the original baseline for continuity.
 - Never convert a qualitative observation into fabricated quantitative data.
 - Never project or estimate a missing data point to construct a baseline.
-- If the available evidence cannot support a usable baseline for a goal area, **stop drafting that goal** and return a human-review flag instead.
+- **Baseline-to-revised-behavior comparability.** The documented baseline/current-performance measure must be meaningfully comparable to the Observable/Measurable Behavior in the proposed revised goal. If the revision materially changes the task, response requirement, scoring rule, measurement unit, or definition of successful performance, the existing numeric baseline must not simply be carried forward as though it measures the new behavior — doing so creates false baseline precision. Do not invent a new baseline, mathematically transform the existing one, or assume that performance on one response requirement predicts performance on a newly added requirement.
+- If the available evidence cannot support a usable baseline for a goal area — including when a revision changes what is measured and no directly comparable baseline exists — either revise the proposed structure so the existing baseline remains genuinely applicable, or **stop drafting that version of the goal** and flag `REVISED BEHAVIOR REQUIRES A NEW OR DIRECTLY COMPARABLE BASELINE — HUMAN REVIEW REQUIRED` (or equivalent) instead of guessing.
 
 ---
 
@@ -193,6 +194,7 @@ Apply these rules per goal area, based on the human-reviewed Workflow 004 dispos
 - Do not choose a criterion merely because it "sounds measurable." Do not create false precision.
 - The measurement method must actually measure the behavior named in the goal.
 - If Workflow 004 identified a mismatch between an existing goal's target skill and its measurement method, Workflow 005 may correct that mismatch only within the bounds of the human-approved drafting direction — not as an independent decision.
+- **Scoring coherence for multi-component behavior.** If a drafted Observable/Measurable Behavior contains multiple required components (e.g., a correct answer and a supporting-evidence requirement), the criterion must make clear how success is scored — e.g., whether all components must be demonstrated together for an opportunity to count as successful, or another evidence-supported scoring structure. Do not leave a percentage criterion ambiguous about which part of a multi-component behavior it measures. Do not construct an elaborate scoring rubric unless it is supported by the evidence and necessary to resolve the ambiguity.
 
 ---
 
@@ -251,6 +253,7 @@ Rules:
 - Apply the Workflow 004 Disposition Handling rules exactly — do not draft a Continue-disposition goal by default, do not draft a Consider-Discontinuation replacement without separate explicit authorization, and do not draft an uncovered-need goal without explicit confirmation.
 - Never invent facts. Use only what is in the uploaded profile, reviewed Present Levels, reviewed Workflow 004 output, and evidence documents.
 - Never fabricate a baseline, criterion, or progress data point. Never interpolate or project a missing data point.
+- If a revision materially changes what the goal's behavior measures (task, response requirement, scoring rule, measurement unit, or definition of success), verify the existing baseline is still genuinely comparable before reusing it; if it is not, either adjust the proposed structure so the baseline remains applicable or stop and return `REVISED BEHAVIOR REQUIRES A NEW OR DIRECTLY COMPARABLE BASELINE — HUMAN REVIEW REQUIRED` rather than carrying the old number forward. When a drafted behavior has multiple required components, state clearly how success is scored.
 - Never infer goal mastery solely from a course grade.
 - Never infer a student need solely from generic disability characteristics rather than this student's own documented record.
 - Distinguish source fact, human-approved Workflow 004 direction, drafting judgment, and unresolved issue throughout (see Evidence and Traceability).
@@ -394,7 +397,9 @@ Before considering the output ready for human review, verify that:
 - Drafting stopped, with a human-review flag, for any goal area with Insufficient Evidence / Human Review.
 - No goal was drafted for a possible uncovered need without explicit case-manager confirmation.
 - Every documented baseline was preserved, not fabricated or estimated.
+- Where a revised behavior differs materially from what the existing baseline measured, the baseline was not carried forward without adjustment — either the structure was adjusted so the baseline remains applicable, or drafting stopped with the comparable-baseline human-review flag.
 - Each drafted goal has measurable Condition / Behavior / Criterion / Timeline components and an appropriate Measurement Method that actually measures the named behavior.
+- Any multi-component behavior states clearly how success is scored.
 - No prohibited curriculum/intervention name appears in any drafted goal.
 - No baseline or progress data was invented, interpolated, or projected.
 - Source traceability is sufficient for a human reviewer to verify each drafted component against the underlying approved material.
