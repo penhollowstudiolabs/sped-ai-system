@@ -4,15 +4,21 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Begin Workflow 004 planning.
-- Decide whether Workflow 004 should be Draft Goals or Goal Review / Goal Alignment.
-- Keep using Workflow 003 only with source-readiness and human-review gates.
+- Begin Workflow 005 planning (expected: Draft Annual Goals).
+- Define Workflow 005's purpose, scope, inputs, outputs, evidence rules, and safety boundaries before drafting it.
+- Ensure Workflow 005 consumes only human-reviewed Workflow 004 output — never an unreviewed Goal Review analysis.
+- Keep using Workflow 003 and Workflow 004 only with source-readiness and human-review gates.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 004 (Goal Review / Goal Alignment) drafted.
+- Workflow 004 run template created.
+- Workflow 004 dry-run tested end-to-end on a controlled case, using the normal production path (human-reviewed Workflow 003 Present Levels artifact) and the full current goal set.
+- Workflow 004 revised after the dry run (Substantial-vs.-Partial Progress interpretive heuristic; direct-source-only program/pathway rule).
+- Commit: `f238b97`.
 - Workflow 003 run template created.
 - Commit: `ca219f2`.
 - Workflow 003 (Draft Present Levels) drafted.

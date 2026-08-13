@@ -4,11 +4,11 @@ This document provides a quick-reference snapshot of the current state of the pr
 
 ## Current Phase
 
-Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, and Workflow 003.
+Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, and Workflow 004.
 
 ### Repository checkpoint (as of this note)
 
-- Latest accepted workflow commit: `ca219f2` — "Add Workflow 003 run template"
+- Latest accepted workflow commit: `f238b97` — "Revise Workflow 004 after dry run"
 - Project notes calibrated after that workflow commit.
 - No remote configured.
 
@@ -22,6 +22,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 - Workflow 002 (Update Student Project) drafted, operationally simulated, revised based on simulation findings, and committed.
 - Workflow 003 (Draft Present Levels) drafted (`08_llm_workflows\003 - Draft Present Levels.md`), currently v0.2, Status: Draft. Dry-run tested using read-only approved de-identified safe-output files, with no files edited, created, staged, or committed during the test. The dry run surfaced a need for an explicit rule on sensitive clinical/mental-health/safety/self-harm/threat/abuse/medical-risk content documented in older sources but unresolved in newer records; that rule was added and committed in `03ad93a`. Workflow 003 remains a draft workflow, not final production automation.
 - Workflow 003 run template added: `09_templates\003 - Draft Present Levels Run Template.md`, committed in `ca219f2`. Workflow 003 is now usable through a reusable prompt card for controlled real-case use, subject to normal human review at each use.
+- Workflow 004 (Goal Review / Goal Alignment) drafted (`08_llm_workflows\004 - Goal Review and Goal Alignment.md`), an analytical, decision-support workflow that sits between Present Levels and any future annual-goal drafting — it does not draft or rewrite goals. A reusable run template was added (`09_templates\004 - Goal Review and Goal Alignment Run Template.md`). Both were dry-run tested end-to-end on a controlled case using the normal production path (a human-reviewed Workflow 003 Present Levels artifact). The dry run confirmed the workflow reviews the full current goal set together, distinguishes documented progress from insufficient current evidence without fabricating missing data, applies district-guidance goal-construction checks without inventing the unreproduced IUSD Goal Quality Rubric, and did not overreach into goal drafting or final IEP decisions. The dry run surfaced two narrow issues — ambiguity between the Substantial Progress and Partial Progress categories, and a risk of inferring program/pathway status from indirect evidence — both corrected in `f238b97`. Workflow 004 remains a draft workflow, not final production automation.
 
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
@@ -43,7 +44,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Begin Workflow 004 planning, with an initial decision between Draft Goals and Goal Review / Goal Alignment.
+- Begin Workflow 005 planning (expected: Draft Annual Goals). Define purpose, scope, inputs, outputs, evidence rules, and safety boundaries, and ensure it consumes only human-reviewed Workflow 004 output.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
@@ -62,6 +63,7 @@ None currently. Pipeline and reusable workflow development are operational, with
 
 ## Recent Updates
 
+- Drafted Workflow 004 (Goal Review / Goal Alignment), added its run template, dry-run tested it on a controlled case, and revised it based on the dry-run findings; committed through `f238b97` (see Current Phase above).
 - Added the Workflow 003 run template (`09_templates\003 - Draft Present Levels Run Template.md`), committed in `ca219f2` (see Current Phase above).
 - Drafted Workflow 003 (Draft Present Levels), dry-run tested, and revised to v0.2 after the dry-run finding; committed in `03ad93a` (see Current Phase above).
 - Drafted, operationally simulated, and revised Workflow 002 (Update Student Project); committed in `e0f9957` (see Current Phase above).
