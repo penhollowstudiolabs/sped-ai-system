@@ -21,6 +21,8 @@ This document captures general notes and observations related to the system's de
 - Repeated-line removal (for running headers/footers) only applies to lines longer than the heading word-count threshold. Short repeated lines (e.g. a field label reused on every page of a report) are real document structure, not boilerplate, and must not be stripped.
 
 - Post-processing validation (added 2026-06-29): after generating each output, `pipeline/validate.py` scans the result for any remaining student/parent alias and prints a warning with the term and line number if found. It does not auto-remove anything and does not flag staff/professional names (by design - those are meant to stay visible). This is a safety net, not a substitute for manually skimming the output.
+- Workflow 002 accepted-output convention (added 2026-08-13): profile updates use a two-stage process. Stage A is the Proposed Update Package for human review, including the complete proposed profile, change summary, conflicts/uncertainties, and human-review flags. Stage B is the Accepted Profile-Only Artifact. Only Stage B may replace the working project profile, and only after the prior profile is backed up. Proposal labels, correction-pass metadata, deliverables, quality checks, review commentary, and human-review reminders do not belong in the live working profile.
+- Carry-forward principle for profile updates (added 2026-08-13): unaffected profile content and unresolved items must not be silently deleted, compressed, paraphrased, cleaned up, or shortened during Workflow 002. If new evidence contradicts or supersedes prior information, preserve enough prior context to understand the change and flag the conflict or update.
 
 ## Known Limitations
 

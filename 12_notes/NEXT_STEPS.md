@@ -4,11 +4,17 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Start building out the real caseload: process new students' PDFs through `Process_Document.bat` as they come in, confirming the wizard holds up across many real cases (not just the one test case).
+- Begin Workflow 003 planning: Draft Present Levels, using the accepted district guidance foundation (`DISTRICT_GUIDANCE.md`) and the maintained student project profile as inputs. Not started yet.
+- Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
+- Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 002 (Update Student Project) operational simulation completed.
+- Stage A (Proposed Update Package) / Stage B (Accepted Profile-Only Artifact) artifact boundary validated end-to-end.
+- Human review caught and corrected first-pass issues found during simulation (see `SYSTEM_NOTES.md` Decisions for the resulting carry-forward and Stage A/Stage B rules).
+- Workflow 002 revised and committed in `e0f9957`.
 - Built `Process_Document.bat` + `04_processing/wizard.py`: a double-click, plain-language wizard that handles student lookup/creation, PDF intake, case-terms setup, and output naming without requiring any command-line input. Tested end-to-end against the existing STUDENT_0001 case.
 
 ## Version 1.1 Candidates
@@ -24,6 +30,6 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Completed
 
-- Version 1 of the PDF -> de-identified Markdown pipeline, validated against MDA, IEP, and progress report document types for one test case.
+- Version 1 of the PDF -> de-identified Markdown pipeline, initially validated against MDA, IEP, and progress report document types and now in active use for approved student documents.
 - Student key/registry system (`STUDENT_000N`) for tracking cases without exposing real names in filenames or Git history.
 - Initial Git commit of pipeline code and reusable templates.
