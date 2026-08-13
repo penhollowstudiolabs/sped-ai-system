@@ -8,7 +8,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Repository checkpoint (as of this note)
 
-- Latest accepted workflow commit: `03ad93a` — "Revise Workflow 003 after dry run"
+- Latest accepted workflow commit: `ca219f2` — "Add Workflow 003 run template"
 - Project notes calibrated after that workflow commit.
 - No remote configured.
 
@@ -20,7 +20,8 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 - Reviewed the generated guidance against source, corrected two flagged risk items (ESY dates, affirm timeline), and committed the source packet and guidance together.
 - Workflow 001's project-profile export convention remains established: `05_safe_output\<STUDENT_FOLDER>\<NUMERIC_PREFIX>_PROJECT_PROFILE.md`.
 - Workflow 002 (Update Student Project) drafted, operationally simulated, revised based on simulation findings, and committed.
-- Workflow 003 (Draft Present Levels) drafted (`08_llm_workflows\003 - Draft Present Levels.md`), currently v0.2, Status: Draft. Dry-run tested using read-only approved de-identified safe-output files, with no files edited, created, staged, or committed during the test. The dry run surfaced a need for an explicit rule on sensitive clinical/mental-health/safety/self-harm/threat/abuse/medical-risk content documented in older sources but unresolved in newer records; that rule was added and committed in `03ad93a`. Workflow 003 remains a draft workflow, not final production automation, and is ready for controlled real-use testing with normal human review.
+- Workflow 003 (Draft Present Levels) drafted (`08_llm_workflows\003 - Draft Present Levels.md`), currently v0.2, Status: Draft. Dry-run tested using read-only approved de-identified safe-output files, with no files edited, created, staged, or committed during the test. The dry run surfaced a need for an explicit rule on sensitive clinical/mental-health/safety/self-harm/threat/abuse/medical-risk content documented in older sources but unresolved in newer records; that rule was added and committed in `03ad93a`. Workflow 003 remains a draft workflow, not final production automation.
+- Workflow 003 run template added: `09_templates\003 - Draft Present Levels Run Template.md`, committed in `ca219f2`. Workflow 003 is now usable through a reusable prompt card for controlled real-case use, subject to normal human review at each use.
 
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
@@ -42,7 +43,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Create a reusable Workflow 003 run template / prompt card for real case use before moving to Workflow 004 goal drafting.
+- Begin Workflow 004 planning, with an initial decision between Draft Goals and Goal Review / Goal Alignment.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
@@ -61,6 +62,7 @@ None currently. Pipeline and reusable workflow development are operational, with
 
 ## Recent Updates
 
+- Added the Workflow 003 run template (`09_templates\003 - Draft Present Levels Run Template.md`), committed in `ca219f2` (see Current Phase above).
 - Drafted Workflow 003 (Draft Present Levels), dry-run tested, and revised to v0.2 after the dry-run finding; committed in `03ad93a` (see Current Phase above).
 - Drafted, operationally simulated, and revised Workflow 002 (Update Student Project); committed in `e0f9957` (see Current Phase above).
 - Documented the Workflow 001 project-profile export convention (`08_llm_workflows\001 - Initialize Student Project.md`, `00_foundation\PROJECT_VERSION_1.0.md`).

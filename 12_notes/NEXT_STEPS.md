@@ -4,15 +4,17 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Create a reusable Workflow 003 run template / prompt card for real case use.
-- Use Workflow 003 cautiously on a controlled real case only after confirming profile currency and source readiness.
-- Do not move to Workflow 004 goal drafting until the Workflow 003 run template exists.
+- Begin Workflow 004 planning.
+- Decide whether Workflow 004 should be Draft Goals or Goal Review / Goal Alignment.
+- Keep using Workflow 003 only with source-readiness and human-review gates.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 003 run template created.
+- Commit: `ca219f2`.
 - Workflow 003 (Draft Present Levels) drafted.
 - Workflow 003 dry-run tested using read-only approved de-identified safe-output files.
 - Workflow 003 revised to v0.2 after the dry-run finding (sensitive clinical/safety content handling rule).
