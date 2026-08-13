@@ -1,6 +1,6 @@
 # **Workflow 003 — Draft Present Levels**
 
-**Version:** 0.1
+**Version:** 0.2
 **Status:** Draft
 **Last Updated:** 2026-08-13
 
@@ -157,6 +157,7 @@ Rules:
 
 - Never invent facts. Use only what is in the uploaded profile and source documents.
 - Preserve uncertainty. Do not convert missing or ambiguous data into a stated conclusion.
+- Sensitive clinical, mental-health, safety, self-harm, threat, abuse, or medical-risk content must not be dropped silently. If such content appears in an older source document but is not addressed in newer records, do not narrate it as current status and do not imply it has resolved. Surface it as a high-visibility human-review flag requiring case-manager confirmation.
 - Do not overstate trend, mastery, regression, service need, or eligibility implications beyond what the evidence directly supports.
 - Distinguish source-supported statements from draft phrasing — make clear which sentences restate documented evidence and which are drafted narrative connecting that evidence.
 - Avoid any language DISTRICT_GUIDANCE.md identifies as prohibited or locally discouraged.
@@ -177,7 +178,7 @@ Rules:
 3. **Evidence Map** — for each present-levels statement, a reference to the specific profile section or source document it is drawn from. No invented citations.
 4. **Excluded / Filtered Content Notes** — a short list of information deliberately left out because it is prohibited, stale, duplicative, too raw (e.g., a standard score), or unsupported.
 5. **Goal-Area Capture List** — the broad areas of unique need corresponding to the challenges documented. This is a list of broad need/goal areas only, not annual goal language.
-6. **Gaps, Uncertainties, and Human-Review Flags** — anything carried forward from the profile's missing-information section, plus anything new identified during drafting that requires case-manager judgment.
+6. **Gaps, Uncertainties, Sensitive/Clinical Review Items, and Human-Review Flags** — anything carried forward from the profile's missing-information section, any unresolved sensitive clinical/safety/medical-risk content, plus anything new identified during drafting that requires case-manager judgment.
 7. **Case-Manager Revision Checklist** — a short checklist for the case manager to work through before using the draft (see Human Review Requirements).
 
 ---
@@ -192,6 +193,7 @@ Rules:
 - Verify gaps are not hidden — every domain marked "insufficient evidence" should remain visibly flagged, not quietly dropped.
 - Verify the Goal-Area Capture List has not drifted into actual goal writing.
 - Verify the draft is entered into SEIS or any other system manually, only after this review is complete.
+- Verify any sensitive clinical, mental-health, safety, self-harm, threat, abuse, or medical-risk content directly with appropriate current records or team members before including, excluding, or characterizing it in Present Levels language.
 
 ---
 
@@ -232,6 +234,7 @@ Stop and do not proceed if any of the following are true:
 - Uploaded source documents contain identifiers or otherwise are not approved/de-identified.
 - The requested output would require conclusions the evidence does not support.
 - The user asks for final, SEIS-ready IEP language without an intervening human-review step.
+- Sensitive clinical/safety/medical-risk content would require immediate interpretation, risk determination, or current-status judgment that is not supported by available records. In that case, stop drafting that domain and flag for case-manager review.
 
 ---
 
