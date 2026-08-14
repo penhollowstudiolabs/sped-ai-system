@@ -4,14 +4,22 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Begin Workflow 007 planning (expected: IEP Meeting Preparation). Define purpose, scope, inputs, outputs, meeting-prep structure, evidence rules, artifact handling, and human-review boundaries before creating any files.
-- Keep using Workflow 003, Workflow 004, Workflow 005, and Workflow 006 only with source-readiness, explicit drafting-authorization (005) or reporting-target validity (006), and human-review gates.
+- Begin Workflow 008 planning (expected: Annual IEP Drafting / Assembly Support). Define: purpose; scope; inputs; outputs; assembly-vs-drafting boundaries; relationship to Workflows 003–007; district-guidance use; section-level readiness rules; artifact handling; human-review boundaries — before creating any files.
+- Keep using Workflow 003, Workflow 004, Workflow 005, Workflow 006, and Workflow 007 only with source-readiness, explicit drafting-authorization (005), reporting-target validity (006), or explicit meeting-type/amendment-scope validity (007), and human-review gates.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 007 (Draft IEP Meeting Preparation Brief) drafted, a synthesis/organization workflow that assembles meeting-preparation material from the current profile, current IEP, and whatever reviewed upstream workflow outputs already exist, without making eligibility, placement, service, accommodation, or goal decisions.
+- Workflow 007 run template created.
+- Workflow 007 Annual Plan Review dry-run tested on a controlled case with reviewed Workflow 003 and Workflow 004 artifacts, raw progress evidence, transition content, stale/missing narrative input, and an unresolved sensitive item: correctly synthesized and explicitly attributed upstream findings without re-running any upstream workflow; Executive Brief + detailed-reference structure functioned as intended; sensitive/restricted information stayed isolated from general narrative; absence of saved Workflow 005/006 artifacts was represented accurately.
+- Workflow 007 Amendment dry-run tested on a controlled case with a genuine, narrow Accommodations-scope issue: Amendment Scope requirement functioned correctly; the resulting brief was materially narrower than the APR brief; irrelevant APR-style sections were omitted rather than populated artificially; the shared meeting checklist was successfully trimmed for Amendment use.
+- Decision-prep vs. decision-making boundary held in both dry runs.
+- No Workflow 007 revision was required after either dry run.
+- Commits: `13a26eb`, `1496344`.
+- Workflow 007 is considered dry-run validated for controlled, human-reviewed use at this stage — not autonomous or final production automation.
 - Workflow 006 (Draft Goal Progress Reports) drafted, a lightweight, repeatable workflow that reports current progress status only for one explicitly named reporting period, without producing a Workflow 004 disposition.
 - Workflow 006 run template created.
 - Workflow 006 positive/happy-path dry-run tested on a controlled case using directly comparable progress data — produced a clean, evidence-supported progress comment.

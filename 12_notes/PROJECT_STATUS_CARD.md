@@ -4,11 +4,11 @@ This document provides a quick-reference snapshot of the current state of the pr
 
 ## Current Phase
 
-Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, Workflow 005, and Workflow 006.
+Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, Workflow 005, Workflow 006, and Workflow 007.
 
 ### Repository checkpoint (as of this note)
 
-- Latest accepted workflow commit: `0e37ef4` — "Add Workflow 006 run template"
+- Latest accepted workflow commit: `1496344` — "Add Workflow 007 run template"
 - Project notes calibrated after that workflow commit and its subsequent dry-run validation (dry runs themselves produced no repository changes).
 - No remote configured.
 
@@ -34,6 +34,11 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
   - **Missing-evidence case:** a genuinely blank, already-reached reporting period was correctly reported as missing (Case A) rather than being treated as zero progress or as a goal too new for evidence to exist yet (Case B) — the two were not conflated.
   - **Metric-mismatch case:** short-term-objective-level evidence that used a different task/unit/method than the annual goal's own metric was preserved as available-but-non-comparable evidence and correctly excluded from any annual-goal progress calculation, using the Reduced Output path rather than a forced comparison.
   - No Workflow 006 revision was required after any of the three cases. Workflow 006 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
+- Workflow 007 (Draft IEP Meeting Preparation Brief) drafted (`08_llm_workflows\007 - Draft IEP Meeting Preparation Brief.md`), a **synthesis and organization workflow** that assembles a meeting-preparation brief from the current project profile, current IEP, and whatever reviewed upstream outputs already exist (Workflow 003 Present Levels, Workflow 004 Goal Review, Workflow 005 goal drafts, Workflow 006 progress reports) — it does not make eligibility, placement, service, accommodation, or goal decisions, and it does not re-run any upstream workflow itself. A reusable run template was added (`09_templates\007 - Draft IEP Meeting Preparation Brief Run Template.md`). Both committed (`13a26eb`, `1496344`). Workflow 007 completed a two-path dry-run validation cycle on controlled cases:
+  - **Annual Plan Review synthesis test:** using a case with reviewed Workflow 003 and Workflow 004 artifacts, raw progress evidence, transition content, stale/missing narrative input, and an unresolved sensitive item, the workflow correctly synthesized and explicitly attributed upstream findings without re-running any upstream workflow; the Executive Brief + detailed-reference structure functioned as intended; sensitive/restricted information stayed isolated from general narrative and was never narrated as current or resolved; and the absence of saved Workflow 005/006 artifacts was represented accurately rather than papered over.
+  - **Narrow Amendment-scope test:** using a case with a genuine, narrowly documented accommodation gap, the workflow correctly required an explicit Amendment Scope, produced a brief materially narrower than the APR case, omitted irrelevant APR-style sections rather than populating them artificially, and trimmed the shared meeting checklist for the narrow scope.
+  - The decision-prep vs. decision-making boundary held throughout both tests — no statement in either brief read as a settled team decision.
+  - No Workflow 007 revision was required after either dry run. Workflow 007 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
 
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
@@ -55,7 +60,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Begin Workflow 007 planning (expected: IEP Meeting Preparation). Define purpose, scope, inputs, outputs, meeting-prep structure, evidence rules, artifact handling, and human-review boundaries before creating any files.
+- Begin Workflow 008 planning (expected: Annual IEP Drafting / Assembly Support). Define purpose, scope, inputs, outputs, assembly-vs-drafting boundaries, relationship to Workflows 003–007, district-guidance use, section-level readiness rules, artifact handling, and human-review boundaries before creating any files.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
@@ -74,6 +79,7 @@ None currently. Pipeline and reusable workflow development are operational, with
 
 ## Recent Updates
 
+- Drafted Workflow 007 (Draft IEP Meeting Preparation Brief), added its run template, and completed a two-path dry-run validation cycle (Annual Plan Review synthesis; narrow Amendment scope) with no revision required; committed through `1496344` (see Current Phase above).
 - Drafted Workflow 006 (Draft Goal Progress Reports), added its run template, and completed a full three-case dry-run validation cycle (positive, missing-evidence, metric-mismatch) with no revision required; committed through `0e37ef4` (see Current Phase above).
 - Drafted Workflow 005 (Draft Annual Goals), added its run template, and completed a full negative + positive dry-run validation cycle across two controlled cases (STUDENT_0014, STUDENT_0007), including a Blocked-Goal Output Shape addition and a baseline/construct-comparability safeguard; committed through `e7afb6b` (see Current Phase above).
 - Drafted Workflow 004 (Goal Review / Goal Alignment), added its run template, dry-run tested it on a controlled case, and revised it based on the dry-run findings; committed through `f238b97` (see Current Phase above).
