@@ -4,14 +4,22 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Begin Workflow 006 planning (expected: Goal Progress / Progress Reporting). Use the same provisional-build/later-real-case-validation approach used for Workflows 003–005: define purpose, scope, inputs, outputs, evidence rules, and safety boundaries; draft the workflow and run template; then dry-run test on a controlled case before treating it as validated for controlled use.
-- Keep using Workflow 003, Workflow 004, and Workflow 005 only with source-readiness, explicit drafting-authorization, and human-review gates.
+- Begin Workflow 007 planning (expected: IEP Meeting Preparation). Define purpose, scope, inputs, outputs, meeting-prep structure, evidence rules, artifact handling, and human-review boundaries before creating any files.
+- Keep using Workflow 003, Workflow 004, Workflow 005, and Workflow 006 only with source-readiness, explicit drafting-authorization (005) or reporting-target validity (006), and human-review gates.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 006 (Draft Goal Progress Reports) drafted, a lightweight, repeatable workflow that reports current progress status only for one explicitly named reporting period, without producing a Workflow 004 disposition.
+- Workflow 006 run template created.
+- Workflow 006 positive/happy-path dry-run tested on a controlled case using directly comparable progress data — produced a clean, evidence-supported progress comment.
+- Workflow 006 missing-evidence dry-run tested on a controlled case: correctly distinguished a genuinely blank, already-reached reporting period (Case A) from zero progress or a too-new goal (Case B), without conflating them.
+- Workflow 006 metric-mismatch dry-run tested on a controlled case: correctly preserved short-term-objective-level/non-comparable evidence without converting it into annual-goal progress, using the Reduced Output path.
+- No Workflow 006 revision was required after any of the three validation cases.
+- Commits: `fb426f9`, `0e37ef4`.
+- Workflow 006 is considered dry-run validated for controlled, human-reviewed use at this stage — not autonomous or final production automation.
 - Workflow 005 (Draft Annual Goals) drafted, a constrained drafting workflow strictly downstream of a human-reviewed Workflow 004 disposition plus explicit case-manager drafting authorization.
 - Workflow 005 run template created.
 - Workflow 005 negative dry-run tested on a controlled case: confirmed the workflow correctly hard-stops drafting for an Insufficient Evidence / Human Review disposition even when explicit authorization is given, and preserves missing progress data as missing.

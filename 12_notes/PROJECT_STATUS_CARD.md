@@ -4,12 +4,12 @@ This document provides a quick-reference snapshot of the current state of the pr
 
 ## Current Phase
 
-Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, and Workflow 005.
+Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, Workflow 005, and Workflow 006.
 
 ### Repository checkpoint (as of this note)
 
-- Latest accepted workflow commit: `e7afb6b` — "Revise Workflow 005 after positive dry run"
-- Project notes calibrated after that workflow commit.
+- Latest accepted workflow commit: `0e37ef4` — "Add Workflow 006 run template"
+- Project notes calibrated after that workflow commit and its subsequent dry-run validation (dry runs themselves produced no repository changes).
 - No remote configured.
 
 ### Phase 2 completed
@@ -29,6 +29,11 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
   - This defect was corrected by adding baseline-to-revised-behavior comparability and multi-component scoring-coherence safeguards to Workflow 005 (`e7afb6b`), including a required stop/flag (`REVISED BEHAVIOR REQUIRES A NEW OR DIRECTLY COMPARABLE BASELINE — HUMAN REVIEW REQUIRED`) when a revision changes what is measured and no comparable baseline exists.
   - A rerun of the same positive case under the corrected rules confirmed the workflow now correctly declines to draft and returns the required flag instead of silently carrying an incompatible baseline forward.
   - No further Workflow 005 revision is currently needed. Workflow 005 is considered **validated for controlled, human-reviewed use** at this stage — not autonomous or final production automation.
+- Workflow 006 (Draft Goal Progress Reports) drafted (`08_llm_workflows\006 - Draft Goal Progress Reports.md`), a lightweight, repeatable workflow that reports **current progress status only** for one explicitly named reporting period — it does not produce a Workflow 004 disposition and does not decide what should happen to a goal. A reusable run template was added (`09_templates\006 - Draft Goal Progress Reports Run Template.md`). Both committed (`fb426f9`, `0e37ef4`). Workflow 006 completed a three-case dry-run validation cycle on controlled cases:
+  - **Positive/happy-path case:** directly comparable baseline/current/criterion data produced a clean, evidence-supported progress comment with no reduced-output handling needed.
+  - **Missing-evidence case:** a genuinely blank, already-reached reporting period was correctly reported as missing (Case A) rather than being treated as zero progress or as a goal too new for evidence to exist yet (Case B) — the two were not conflated.
+  - **Metric-mismatch case:** short-term-objective-level evidence that used a different task/unit/method than the annual goal's own metric was preserved as available-but-non-comparable evidence and correctly excluded from any annual-goal progress calculation, using the Reduced Output path rather than a forced comparison.
+  - No Workflow 006 revision was required after any of the three cases. Workflow 006 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
 
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
@@ -50,7 +55,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Begin Workflow 006 planning (expected: Goal Progress / Progress Reporting). Use the same provisional-build/later-real-case-validation approach used for Workflows 003–005: draft the workflow and run template first, then dry-run test on a controlled case, then revise based on findings.
+- Begin Workflow 007 planning (expected: IEP Meeting Preparation). Define purpose, scope, inputs, outputs, meeting-prep structure, evidence rules, artifact handling, and human-review boundaries before creating any files.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
@@ -69,6 +74,7 @@ None currently. Pipeline and reusable workflow development are operational, with
 
 ## Recent Updates
 
+- Drafted Workflow 006 (Draft Goal Progress Reports), added its run template, and completed a full three-case dry-run validation cycle (positive, missing-evidence, metric-mismatch) with no revision required; committed through `0e37ef4` (see Current Phase above).
 - Drafted Workflow 005 (Draft Annual Goals), added its run template, and completed a full negative + positive dry-run validation cycle across two controlled cases (STUDENT_0014, STUDENT_0007), including a Blocked-Goal Output Shape addition and a baseline/construct-comparability safeguard; committed through `e7afb6b` (see Current Phase above).
 - Drafted Workflow 004 (Goal Review / Goal Alignment), added its run template, dry-run tested it on a controlled case, and revised it based on the dry-run findings; committed through `f238b97` (see Current Phase above).
 - Added the Workflow 003 run template (`09_templates\003 - Draft Present Levels Run Template.md`), committed in `ca219f2` (see Current Phase above).
