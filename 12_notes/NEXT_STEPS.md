@@ -4,14 +4,26 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Evaluate the post-meeting workflow architecture before creating Workflow 009. Define this evaluation around: what happens operationally after an IEP meeting; what data/results need to be captured; what belongs in the student project profile; what Workflow 002 already handles; whether final IEP ingestion is simply Workflow 002; whether meeting decisions/action items need their own structured capture step; whether SEIS finalization belongs in this system at all; whether a separate Workflow 009 would reduce cognitive load or merely duplicate Workflow 002; and what human-review and confidentiality boundaries apply.
-- Keep using Workflow 003, Workflow 004, Workflow 005, Workflow 006, Workflow 007, and Workflow 008 only with source-readiness, explicit drafting-authorization (005), reporting-target validity (006), explicit meeting-type/amendment-scope validity (007), or full-run hard-prerequisite validity (008), and human-review gates.
+**Current priority: begin controlled real-world use of the existing workflow system (Workflows 001–008) and observe where actual friction occurs**, rather than continuing to build speculative future workflows. A dedicated post-meeting architecture review (2026-08-13) concluded that no Workflow 009 is currently justified — see `SYSTEM_NOTES.md` and `PROJECT_STATUS_CARD.md` for the reasoning. Do not invent a next workflow number; the next workflow (if any) should be defined by an observed, recurring gap, not by sequence.
+
+Practical watch items for real-world use:
+
+- Use Workflow 002 after new finalized IEPs/documents enter the approved document pipeline — this is the accepted post-meeting path.
+- Use Workflows 003–008 only when their actual case-management need arises, not on a fixed schedule.
+- Watch whether the Workflow 007 Executive Brief is genuinely useful under real meeting-day time pressure.
+- Watch whether the Workflow 008 Assembly Readiness Summary is genuinely useful during real Annual IEP preparation.
+- Watch whether the Amendment Scope requirement (Workflow 007) and the six-state section-readiness model (Workflow 008) feel intuitive to invoke correctly in real use.
+- Spot-check the Workflow-004-specific Workflow 008 hard-stop branch (`MISSING HARD PREREQUISITE — WORKFLOW 004 REQUIRED`) if a case naturally has Workflow 003 but not Workflow 004 — do not manufacture one solely to test it.
+- Watch whether accumulated historical drafts (Present Levels, Goal Review, goal drafts, progress reports, meeting-prep briefs, Annual IEP assembly packets) ever create enough clutter across a student's `drafts\` folder to justify a lightweight archive/status convention — not needed today.
+- Revisit draft-vs-final reconciliation (comparing a Workflow 008 packet against the eventual finalized IEP) only if real use demonstrates a genuine, recurring need for it — assessed as low-value and not built now.
+- Continue monitoring the unresolved `DISTRICT_GUIDANCE.md` gaps (tentative ESY dates, unclear affirm timeline, undefined "BSLC," uncaptured progress-report window dates) through normal district channels.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Completed a post-meeting architecture review evaluating whether a Workflow 009 was needed for post-meeting/finalized-IEP handling. Conclusion: no — the existing document pipeline plus Workflow 002 already cover finalized-IEP ingestion and profile updates; meeting decisions require no separate capture once reflected in the finalized IEP; ordinary follow-up/action items remain outside this system; draft-vs-final reconciliation was assessed and not currently justified. No workflow was created or revised as a result. This marks the current Phase 2 handoff/checkpoint — see `PROJECT_STATUS_CARD.md` and `SYSTEM_NOTES.md`.
 - Workflow 008 (Assemble Annual IEP Draft Packet) drafted, an assembly workflow with zero independent drafting authority for Annual Plan Review preparation, governed by the hierarchy reviewed upstream artifact → approved direct-source current state → clearly labeled gap → Decision Required.
 - Workflow 008 run template created.
 - Workflow 008 rich-case dry-run tested on a controlled case with a current accepted profile, reviewed Workflow 003 Present Levels, reviewed Workflow 004 Goal Review, no saved Workflow 005/006/007 artifacts, transition content, Decision Required items, sensitive/restricted material, and current-state services/accommodations/ESY/Transportation/Assistive-Technology content: the six-state section-readiness model, Assembly Readiness Summary, missing-Workflow-005-as-section-level-gap handling, Workflow 006 → Workflow 004 → raw-evidence progress precedence, Workflow 007 optional-fallback behavior, current-state-vs-future-APR-decision distinction, sensitive-content isolation, Draft-to-SEIS Checklist, and `DO NOT TRANSFER TO SEIS YET` labeling all functioned as designed, with no content blur identified.

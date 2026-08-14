@@ -9,7 +9,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 ### Repository checkpoint (as of this note)
 
 - Latest accepted workflow commit: `6693053` — "Add Workflow 008 run template"
-- Project notes calibrated after that workflow commit and its subsequent dry-run validation (dry runs themselves produced no repository changes).
+- Project notes calibrated after that workflow commit and its subsequent dry-run validation (dry runs themselves produced no repository changes). This checkpoint remains `e6bf167 — Update project notes after Workflow 008 validation` until the current notes update (recording the post-meeting architecture review) is itself committed.
 - No remote configured.
 
 ### Phase 2 completed
@@ -45,6 +45,20 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
   - No Workflow 008 revision was required after either test. Workflow 008 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
   - **Validation caveat:** the Workflow-004-specific hard-stop branch (Workflow 003 present, Workflow 004 absent) has not yet been exercised end-to-end against a naturally occurring case — this is a test-coverage gap in currently available case data, not a known workflow defect. Spot-check this branch later if such a case occurs naturally; do not manufacture one solely to test it.
 
+### Post-meeting architecture review (2026-08-13)
+
+A dedicated review evaluated whether the post-meeting lifecycle (after an IEP meeting occurs) required a new Workflow 009. **Workflow 009 was explicitly evaluated and deliberately not created.** Conclusion: the existing document pipeline plus Workflow 002 already fully cover finalized-IEP ingestion and profile updates; meeting decisions become authoritative once reflected in the finalized IEP and require no separate AI capture step; ordinary follow-up/action items belong in normal case-management/task tooling outside this system; draft-vs-final reconciliation does not currently justify a separate workflow, since Workflow 002 already surfaces conflicts/discrepancies when a new authoritative document is processed. No current workflow required revision as a result of this review.
+
+**Accepted post-meeting sequence:**
+
+`Meeting → SEIS finalization/manual district process → finalized IEP processed through the approved document pipeline → Workflow 002 updates the current project profile → prior workflow artifacts remain historical/reference material → new cycle begins`
+
+Prior Workflow 003–008 artifacts (Present Levels drafts, Goal Review, goal drafts, progress-report drafts, meeting-prep briefs, Annual IEP assembly packets) remain historical, date-stamped reference material — never deleted or auto-superseded. No new artifact-status taxonomy was introduced; the existing date-based filename convention and Workflow 002's `profile_history\` backup convention already prevent an old draft from being confused with the current profile or the newly finalized IEP.
+
+### Phase 2 handoff / checkpoint
+
+This is the current handoff/checkpoint point for the project. Workflows 000–008 exist, each dry-run validated for controlled, human-reviewed use (none of them autonomous or final production automation). The foundational workflow architecture is now considered complete enough for controlled real-world use. Further workflow-building should pause here — the next phase is real-world validation, not further speculative workflow expansion; a new workflow should be created only when actual use reveals a recurring cognitive task not already handled by Workflow 002, the document pipeline, or ordinary task management. Student artifacts remain entirely local and gitignored; only the reusable workflow/template/district-guidance layer is committed to Git. The carried-forward `DISTRICT_GUIDANCE.md` Section 8 gaps below remain open, independent of this workflow system. No remote is configured.
+
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
 - Tentative ESY dates for 2026–2027 must be verified before operational use.
@@ -65,7 +79,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Reassess whether Workflow 009 is actually needed before building it. The open question is whether post-meeting work requires (A) a distinct Workflow 009 — Post-Meeting Outcome Capture / Finalization Support, or (B) an extension/clearer run path for the existing Workflow 002 — Update Student Project. Do not assume Workflow 009 must exist simply because it is the next number.
+- Begin controlled real-world use of the existing workflow system (Workflows 001–008) and observe where actual friction occurs, rather than continuing to build speculative future workflows. See `NEXT_STEPS.md` for specific watch items.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
