@@ -4,11 +4,11 @@ This document provides a quick-reference snapshot of the current state of the pr
 
 ## Current Phase
 
-Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, Workflow 005, Workflow 006, and Workflow 007.
+Phase 2: district guidance foundation plus reusable LLM workflow development. Current work includes the accepted district guidance knowledge base and the reusable student-project workflow layer, including Workflow 001, Workflow 002, Workflow 003, Workflow 004, Workflow 005, Workflow 006, Workflow 007, and Workflow 008.
 
 ### Repository checkpoint (as of this note)
 
-- Latest accepted workflow commit: `1496344` — "Add Workflow 007 run template"
+- Latest accepted workflow commit: `6693053` — "Add Workflow 008 run template"
 - Project notes calibrated after that workflow commit and its subsequent dry-run validation (dry runs themselves produced no repository changes).
 - No remote configured.
 
@@ -39,6 +39,11 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
   - **Narrow Amendment-scope test:** using a case with a genuine, narrowly documented accommodation gap, the workflow correctly required an explicit Amendment Scope, produced a brief materially narrower than the APR case, omitted irrelevant APR-style sections rather than populating them artificially, and trimmed the shared meeting checklist for the narrow scope.
   - The decision-prep vs. decision-making boundary held throughout both tests — no statement in either brief read as a settled team decision.
   - No Workflow 007 revision was required after either dry run. Workflow 007 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
+- Workflow 008 (Assemble Annual IEP Draft Packet) drafted (`08_llm_workflows\008 - Assemble Annual IEP Draft Packet.md`), an **assembly workflow with zero independent drafting authority** for Annual Plan Review preparation — it assembles reviewed upstream artifacts and current-source content into one packet, governed by the hierarchy reviewed upstream artifact → approved direct-source current state → clearly labeled gap → Decision Required, and guards specifically against content blur between current, proposed, provisional, reviewed, and team-decided material. A reusable run template was added (`09_templates\008 - Assemble Annual IEP Draft Packet Run Template.md`). Both committed (`56a9c9f`, `6693053`). Workflow 008 completed a two-path dry-run validation cycle:
+  - **Rich Annual IEP assembly path:** using a case with current accepted profile, reviewed Workflow 003 Present Levels, reviewed Workflow 004 Goal Review, no saved Workflow 005/006/007 artifacts, transition content, Decision Required items, sensitive/restricted material, and current-state services/accommodations/ESY/Transportation/Assistive-Technology content, the workflow correctly applied the six-state section-readiness model, produced the Assembly Readiness Summary, treated the missing Workflow 005 artifact as a section-level gap rather than a full-run stop, applied the Workflow 006 → Workflow 004 → raw-evidence progress precedence, handled Workflow 007's absence as an optional fallback, distinguished current-state documentation from the upcoming APR's own decision (notably for ESY/Transportation/Assistive Technology), kept sensitive/restricted material outside transferable content, and produced an honest Draft-to-SEIS Checklist with `DO NOT TRANSFER TO SEIS YET` applied wherever appropriate.
+  - **Foundational hard-stop path:** using a genuine case missing both a human-reviewed Workflow 003 and Workflow 004 artifact, the workflow correctly passed profile-currency, current-IEP, and Annual-target/date checks first, then stopped entirely with `MISSING HARD PREREQUISITE — WORKFLOW 003 REQUIRED` before producing any partial packet — no substitute Present Levels or goal-review content was generated, and the section-readiness model correctly remained unused since Source Readiness never passed.
+  - No Workflow 008 revision was required after either test. Workflow 008 is considered **dry-run validated for controlled, human-reviewed use** — not autonomous or final production automation.
+  - **Validation caveat:** the Workflow-004-specific hard-stop branch (Workflow 003 present, Workflow 004 absent) has not yet been exercised end-to-end against a naturally occurring case — this is a test-coverage gap in currently available case data, not a known workflow defect. Spot-check this branch later if such a case occurs naturally; do not manufacture one solely to test it.
 
 ### Human-review flags carried forward (in `DISTRICT_GUIDANCE.md`, Section 8)
 
@@ -60,7 +65,7 @@ Phase 2: district guidance foundation plus reusable LLM workflow development. Cu
 
 ### Recommended next action
 
-- Begin Workflow 008 planning (expected: Annual IEP Drafting / Assembly Support). Define purpose, scope, inputs, outputs, assembly-vs-drafting boundaries, relationship to Workflows 003–007, district-guidance use, section-level readiness rules, artifact handling, and human-review boundaries before creating any files.
+- Reassess whether Workflow 009 is actually needed before building it. The open question is whether post-meeting work requires (A) a distinct Workflow 009 — Post-Meeting Outcome Capture / Finalization Support, or (B) an extension/clearer run path for the existing Workflow 002 — Update Student Project. Do not assume Workflow 009 must exist simply because it is the next number.
 - Preserve the Workflow 002 simulation artifacts until they are no longer needed as acceptance evidence.
 
 ## Phase 1 (prior phase, still current)
@@ -79,6 +84,7 @@ None currently. Pipeline and reusable workflow development are operational, with
 
 ## Recent Updates
 
+- Drafted Workflow 008 (Assemble Annual IEP Draft Packet), added its run template, and completed a two-path dry-run validation cycle (rich Annual IEP assembly; foundational hard-stop) with no revision required; committed through `6693053` (see Current Phase above).
 - Drafted Workflow 007 (Draft IEP Meeting Preparation Brief), added its run template, and completed a two-path dry-run validation cycle (Annual Plan Review synthesis; narrow Amendment scope) with no revision required; committed through `1496344` (see Current Phase above).
 - Drafted Workflow 006 (Draft Goal Progress Reports), added its run template, and completed a full three-case dry-run validation cycle (positive, missing-evidence, metric-mismatch) with no revision required; committed through `0e37ef4` (see Current Phase above).
 - Drafted Workflow 005 (Draft Annual Goals), added its run template, and completed a full negative + positive dry-run validation cycle across two controlled cases (STUDENT_0014, STUDENT_0007), including a Blocked-Goal Output Shape addition and a baseline/construct-comparability safeguard; committed through `e7afb6b` (see Current Phase above).
