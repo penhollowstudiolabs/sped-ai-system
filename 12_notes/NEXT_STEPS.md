@@ -4,16 +4,23 @@ This document tracks upcoming tasks and action items for the project.
 
 ## Immediate Next Steps
 
-- Begin Workflow 005 planning (expected: Draft Annual Goals).
-- Define Workflow 005's purpose, scope, inputs, outputs, evidence rules, and safety boundaries before drafting it.
-- Ensure Workflow 005 consumes only human-reviewed Workflow 004 output — never an unreviewed Goal Review analysis.
-- Keep using Workflow 003 and Workflow 004 only with source-readiness and human-review gates.
+- Begin Workflow 006 planning (expected: Goal Progress / Progress Reporting). Use the same provisional-build/later-real-case-validation approach used for Workflows 003–005: define purpose, scope, inputs, outputs, evidence rules, and safety boundaries; draft the workflow and run template; then dry-run test on a controlled case before treating it as validated for controlled use.
+- Keep using Workflow 003, Workflow 004, and Workflow 005 only with source-readiness, explicit drafting-authorization, and human-review gates.
 - Preserve the disposable Claude Project and simulation Drive/local artifacts used for the Workflow 002 test until they're no longer needed as acceptance evidence.
 - Continue processing new/current approved student PDFs through `Process_Document.bat` as they come in, confirming the wizard and validation steps hold up across real cases.
 - Watch for any case where the wizard's auto-generated `case_terms.yaml` (built from what's typed into the new-student prompts) misses a name that appears in the document - add it manually when noticed.
 
 ## Completed (this round)
 
+- Workflow 005 (Draft Annual Goals) drafted, a constrained drafting workflow strictly downstream of a human-reviewed Workflow 004 disposition plus explicit case-manager drafting authorization.
+- Workflow 005 run template created.
+- Workflow 005 negative dry-run tested on a controlled case: confirmed the workflow correctly hard-stops drafting for an Insufficient Evidence / Human Review disposition even when explicit authorization is given, and preserves missing progress data as missing.
+- Workflow 005 revised after the negative dry run to add a Blocked-Goal Output Shape for goal areas where drafting is stopped.
+- Workflow 005 positive dry-run tested on a controlled case (Continue with Revision disposition): human review of the drafted goal identified an unsupported baseline/construct-comparability defect (an existing numeric baseline was preserved across a materially changed measured behavior).
+- Workflow 005 revised again to add baseline-to-revised-behavior comparability and multi-component scoring-coherence safeguards, including a required stop/flag for a non-comparable baseline.
+- Workflow 005 rerun on the same positive case confirmed the corrected workflow now declines to draft and returns the required flag instead of carrying an incompatible baseline forward.
+- Commits: `2d9d063`, `46d19a5`, `10bad82`, `e7afb6b`.
+- Workflow 005 is considered validated for controlled, human-reviewed use at this stage — not autonomous or final production automation.
 - Workflow 004 (Goal Review / Goal Alignment) drafted.
 - Workflow 004 run template created.
 - Workflow 004 dry-run tested end-to-end on a controlled case, using the normal production path (human-reviewed Workflow 003 Present Levels artifact) and the full current goal set.
